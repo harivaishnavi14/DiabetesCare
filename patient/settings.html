@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings - DiabetesCare+</title>
+
+    <link rel="stylesheet" href="settings.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>🩺</span>
+            DiabetesCare+
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">🏠 Dashboard</a>
+
+            <a href="glucose.html">🩸 Blood Sugar</a>
+
+            <a href="medicines.html">💊 Medicines</a>
+
+            <a href="diet.html">🥗 Diet & Nutrition</a>
+
+            <a href="exercise.html">🏃 Exercise</a>
+
+            <a href="sleep.html">😴 Sleep & Water</a>
+
+            <a href="health-score.html">❤️ Health Score</a>
+
+            <a href="reports.html">📊 Reports</a>
+
+            <a href="doctor.html">👨‍⚕️ My Doctor</a>
+
+            <a href="settings.html" class="active">
+                ⚙️ Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="profile-mini">
+
+                <div class="profile-icon">
+                    PS
+                </div>
+
+                <div>
+                    <strong>Priya S</strong>
+                    <small>Patient</small>
+                </div>
+
+            </div>
+
+
+            <button class="logout-btn">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>
+                    Settings
+                </h1>
+
+                <p>
+                    Manage your account and application preferences
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <span class="date">
+                    Saturday, September 19, 2026
+                </span>
+
+
+                <div class="notification">
+
+                    🔔
+
+                    <span class="notification-dot"></span>
+
+                </div>
+
+
+                <div class="user-profile">
+
+                    <div class="profile-icon">
+                        PS
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Priya S
+                        </strong>
+
+                        <small>
+                            Patient
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- PROFILE SETTINGS -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Personal Information
+                    </h2>
+
+                    <p>
+                        Update your basic profile information
+                    </p>
+
+                </div>
+
+                <span class="card-icon">
+                    👤
+                </span>
+
+            </div>
+
+
+            <form id="profileForm">
+
+
+                <div class="profile-header">
+
+                    <div class="large-profile">
+                        PS
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Priya S
+                        </h3>
+
+                        <p>
+                            Patient account
+                        </p>
+
+                        <button
+                            type="button"
+                            class="change-photo"
+                            onclick="changePhoto()">
+
+                            Change Profile Photo
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            First Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="firstName"
+                            value="Priya"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Last Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="lastName"
+                            value="S"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            value="priya@example.com"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            value="+91 98765 43210">
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Date of Birth
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dob"
+                            value="2005-06-15">
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Gender
+                        </label>
+
+                        <select id="gender">
+
+                            <option>
+                                Female
+                            </option>
+
+                            <option>
+                                Male
+                            </option>
+
+                            <option>
+                                Other
+                            </option>
+
+                            <option>
+                                Prefer not to say
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="save-btn">
+
+                    💾 Save Profile
+
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- HEALTH PREFERENCES -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Health Preferences
+                    </h2>
+
+                    <p>
+                        Configure your health tracking preferences
+                    </p>
+
+                </div>
+
+                <span class="card-icon">
+                    ❤️
+                </span>
+
+            </div>
+
+
+            <div class="preference-list">
+
+
+                <div class="preference-item">
+
+                    <div class="preference-icon">
+                        🩸
+                    </div>
+
+                    <div class="preference-text">
+
+                        <h3>
+                            Blood Sugar Tracking
+                        </h3>
+
+                        <p>
+                            Enable regular blood sugar tracking
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+
+                <div class="preference-item">
+
+                    <div class="preference-icon">
+                        💊
+                    </div>
+
+                    <div class="preference-text">
+
+                        <h3>
+                            Medicine Reminders
+                        </h3>
+
+                        <p>
+                            Receive reminders for recorded medicines
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+
+                <div class="preference-item">
+
+                    <div class="preference-icon">
+                        🏃
+                    </div>
+
+                    <div class="preference-text">
+
+                        <h3>
+                            Exercise Tracking
+                        </h3>
+
+                        <p>
+                            Track your daily physical activities
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+
+                <div class="preference-item">
+
+                    <div class="preference-icon">
+                        😴
+                    </div>
+
+                    <div class="preference-text">
+
+                        <h3>
+                            Sleep Tracking
+                        </h3>
+
+                        <p>
+                            Record your sleep duration and quality
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- NOTIFICATIONS -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Notifications
+                    </h2>
+
+                    <p>
+                        Choose which notifications you want to receive
+                    </p>
+
+                </div>
+
+                <span class="card-icon">
+                    🔔
+                </span>
+
+            </div>
+
+
+            <div class="preference-list">
+
+
+                <div class="preference-item">
+
+                    <div class="preference-icon">
+                        💊
+                    </div>
+
+                    <div class="preference-text">
+
+                        <h3>
+                            Medicine Reminders
+                        </h3>
+
+                        <p>
+                            Remind me about scheduled medicines
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+
+                <div class="preference-item">
+
+                    <div class="preference-icon">
+                        💧
+                    </div>
+
+                    <div class="preference-text">
+
+                        <h3>
+                            Water Reminders
+                        </h3>
+
+                        <p>
+                            Remind me to record water intake
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+
+                <div class="preference-item">
+
+                    <div class="preference-icon">
+                        📊
+                    </div>
+
+                    <div class="preference-text">
+
+                        <h3>
+                            Weekly Reports
+                        </h3>
+
+                        <p>
+                            Receive weekly health summaries
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+
+                <div class="preference-item">
+
+                    <div class="preference-icon">
+                        👨‍⚕️
+                    </div>
+
+                    <div class="preference-text">
+
+                        <h3>
+                            Doctor Updates
+                        </h3>
+
+                        <p>
+                            Receive updates related to your doctor
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SECURITY -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Security
+                    </h2>
+
+                    <p>
+                        Manage your account security
+                    </p>
+
+                </div>
+
+                <span class="card-icon">
+                    🔐
+                </span>
+
+            </div>
+
+
+            <form id="passwordForm">
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Current Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="currentPassword"
+                            placeholder="Enter current password"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            New Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="newPassword"
+                            placeholder="Enter new password"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Confirm New Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm new password"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="save-btn">
+
+                    🔐 Change Password
+
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- LANGUAGE -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Application Preferences
+                    </h2>
+
+                    <p>
+                        Customize your application experience
+                    </p>
+
+                </div>
+
+                <span class="card-icon">
+                    🌐
+                </span>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Language
+                    </label>
+
+                    <select id="language">
+
+                        <option>
+                            English
+                        </option>
+
+                        <option>
+                            Telugu
+                        </option>
+
+                        <option>
+                            Hindi
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label>
+                        Time Format
+                    </label>
+
+                    <select id="timeFormat">
+
+                        <option>
+                            12-hour
+                        </option>
+
+                        <option>
+                            24-hour
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="save-btn"
+                onclick="savePreferences()">
+
+                💾 Save Preferences
+
+            </button>
+
+        </section>
+
+
+
+        <!-- DANGER ZONE -->
+
+        <section class="danger-card">
+
+            <div>
+
+                <h2>
+                    Account Actions
+                </h2>
+
+                <p>
+                    These actions affect your patient account.
+                </p>
+
+            </div>
+
+
+            <button
+                class="delete-btn"
+                onclick="deleteAccount()">
+
+                Delete Account
+
+            </button>
+
+        </section>
+
+
+
+        <!-- INFORMATION NOTE -->
+
+        <section class="info-note">
+
+            <div class="info-icon">
+                ℹ️
+            </div>
+
+            <div>
+
+                <h3>
+                    Security Notice
+                </h3>
+
+                <p>
+                    This settings page is currently a frontend prototype.
+                    Password changes, account deletion and profile updates
+                    will be securely connected to the backend database
+                    in the next development stage.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <p class="sample-note">
+            DiabetesCare+ Prototype • Sample data for demonstration
+        </p>
+
+
+    </main>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* PROFILE */
+
+        document
+            .getElementById("profileForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                alert(
+                    "Profile information saved successfully!"
+                );
+
+            });
+
+
+
+        /* CHANGE PASSWORD */
+
+        document
+            .getElementById("passwordForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+
+                const newPassword =
+                    document.getElementById(
+                        "newPassword"
+                    ).value;
+
+
+                const confirmPassword =
+                    document.getElementById(
+                        "confirmPassword"
+                    ).value;
+
+
+                if (newPassword !== confirmPassword) {
+
+                    alert(
+                        "New password and confirmation password do not match."
+                    );
+
+                    return;
+
+                }
+
+
+                if (newPassword.length < 6) {
+
+                    alert(
+                        "Password should contain at least 6 characters."
+                    );
+
+                    return;
+
+                }
+
+
+                alert(
+                    "Password changed successfully!"
+                );
+
+
+                document
+                    .getElementById("passwordForm")
+                    .reset();
+
+            });
+
+
+
+        /* PROFILE PHOTO */
+
+        function changePhoto() {
+
+            alert(
+                "Profile photo upload will be connected to the backend later."
+            );
+
+        }
+
+
+
+        /* PREFERENCES */
+
+        function savePreferences() {
+
+            const language =
+                document.getElementById(
+                    "language"
+                ).value;
+
+
+            const timeFormat =
+                document.getElementById(
+                    "timeFormat"
+                ).value;
+
+
+            alert(
+                "Preferences saved successfully!\n\n" +
+                "Language: " + language +
+                "\nTime Format: " + timeFormat
+            );
+
+        }
+
+
+
+        /* DELETE ACCOUNT */
+
+        function deleteAccount() {
+
+            const confirmDelete =
+                confirm(
+                    "Are you sure you want to delete your account?"
+                );
+
+
+            if (confirmDelete) {
+
+                alert(
+                    "Account deletion will be securely connected to the backend later."
+                );
+
+            }
+
+        }
+
+
+
+        /* LOGOUT */
+
+        document
+            .querySelector(".logout-btn")
+            .addEventListener("click", function() {
+
+                alert(
+                    "Logout functionality will be connected to the backend later."
+                );
+
+            });
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,538 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments - DiabetesCare+</title>
+    <link rel="stylesheet" href="appointments.css">
+</head>
+
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-box">+</div>
+            <span>DiabetesCare<span class="plus">+</span></span>
+        </div>
+
+        <div class="admin-profile">
+            <div class="admin-avatar">AD</div>
+            <div>
+                <h3>Admin</h3>
+                <p>System Administrator</p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="dashboard.html" class="menu-item"><span>📊</span> Dashboard</a>
+            <a href="users.html" class="menu-item"><span>👥</span> Users</a>
+            <a href="doctors.html" class="menu-item"><span>👨‍⚕️</span> Doctors</a>
+            <a href="patients.html" class="menu-item"><span>🧑‍⚕️</span> Patients</a>
+            <a href="appointments.html" class="menu-item active"><span>📅</span> Appointments</a>
+            <a href="reports.html" class="menu-item"><span>📈</span> Reports</a>
+            <a href="settings.html" class="menu-item"><span>⚙️</span> Settings</a>
+        </nav>
+
+        <a href="../login.html" class="logout" onclick="logoutAdmin(event)">
+            <span>🚪</span> Logout
+        </a>
+    </aside>
+
+    <main class="main">
+
+        <header class="top-header">
+            <div>
+                <h1>Appointments Management</h1>
+                <p>Manage and monitor patient-doctor appointments</p>
+            </div>
+            <button class="add-btn" onclick="addAppointment()">+ Add Appointment</button>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">📅</div>
+                <div>
+                    <p>Total Appointments</p>
+                    <h2 id="totalAppointments">Loading...</h2>
+                    <span>All appointments</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <p>Completed</p>
+                    <h2 id="completedAppointments">Loading...</h2>
+                    <span>Completed appointments</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">🕐</div>
+                <div>
+                    <p>Upcoming</p>
+                    <h2 id="upcomingAppointments">Loading...</h2>
+                    <span>Scheduled appointments</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">✕</div>
+                <div>
+                    <p>Cancelled</p>
+                    <h2 id="cancelledAppointments">Loading...</h2>
+                    <span>Cancelled appointments</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="filter-card">
+            <div class="search-box">
+                <span>🔍</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search patient or doctor..."
+                    oninput="filterAppointments()">
+            </div>
+
+            <input
+                type="date"
+                id="dateFilter"
+                onchange="filterAppointments()">
+
+            <select id="doctorFilter" onchange="filterAppointments()">
+                <option value="all">All Doctors</option>
+                <option value="unavailable">Doctor not available in records</option>
+            </select>
+
+            <select id="statusFilter" onchange="filterAppointments()">
+                <option value="all">All Status</option>
+                <option value="Upcoming">Upcoming</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+
+            <button class="reset-btn" onclick="resetFilters()">Reset</button>
+        </section>
+
+        <section class="table-card">
+            <div class="table-header">
+                <div>
+                    <h2>All Appointments</h2>
+                    <p>View appointments stored in the database</p>
+                </div>
+                <span class="appointment-count" id="appointmentCount">
+                    Loading...
+                </span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date &amp; Time</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="appointmentTable">
+                        <tr>
+                            <td colspan="6">Loading appointments...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div id="noAppointments" class="no-appointments" style="display:none;">
+                    No appointments found.
+                </div>
+            </div>
+        </section>
+
+        <div class="prototype">
+            <strong>Backend Connection Notice</strong>
+            <p>
+                Appointment records are loaded from the backend.
+                Doctor names are not included in the currently available
+                appointment fields. Creating, editing and cancelling
+                appointments requires the corresponding backend operations.
+            </p>
+        </div>
+
+    </main>
+</div>
+
+<script>
+const API_URL = "http://localhost:8080/api/appointments";
+
+let allAppointments = [];
+
+function getValue(item, ...keys) {
+    for (const key of keys) {
+        if (item[key] !== undefined && item[key] !== null && item[key] !== "") {
+            return item[key];
+        }
+    }
+    return "";
+}
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function normalizeStatus(value, dateValue) {
+    const status = String(value || "").trim().toLowerCase();
+
+    if (status.includes("cancel")) return "Cancelled";
+    if (status.includes("complete") || status === "done") return "Completed";
+
+    if (status.includes("upcoming") || status.includes("pending") ||
+        status.includes("confirm") || status.includes("scheduled") ||
+        status === "booked") {
+        return "Upcoming";
+    }
+
+    if (dateValue) {
+        const appointmentDate = new Date(dateValue + "T23:59:59");
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        if (!Number.isNaN(appointmentDate.getTime()) &&
+            appointmentDate < today) {
+            return "Completed";
+        }
+    }
+
+    return "Upcoming";
+}
+
+function formatDate(dateValue) {
+    if (!dateValue) return "Not available";
+
+    const date = new Date(dateValue + "T00:00:00");
+
+    if (Number.isNaN(date.getTime())) return String(dateValue);
+
+    return date.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+function getInitials(name) {
+    return String(name || "P")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(part => part[0].toUpperCase())
+        .join("");
+}
+
+function updateStatistics() {
+    const completed = allAppointments.filter(a => a.displayStatus === "Completed").length;
+    const cancelled = allAppointments.filter(a => a.displayStatus === "Cancelled").length;
+    const upcoming = allAppointments.filter(a => a.displayStatus === "Upcoming").length;
+
+    document.getElementById("totalAppointments").textContent = allAppointments.length;
+    document.getElementById("completedAppointments").textContent = completed;
+    document.getElementById("upcomingAppointments").textContent = upcoming;
+    document.getElementById("cancelledAppointments").textContent = cancelled;
+}
+
+async function loadAppointments() {
+    const table = document.getElementById("appointmentTable");
+
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Server returned " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("Unexpected appointment response format");
+        }
+
+        allAppointments = data.map(item => {
+            const date = getValue(item, "appointmentDate", "date");
+            const rawStatus = getValue(item, "status", "appointmentStatus");
+
+            return {
+                id: getValue(item, "id", "appointmentId"),
+                patientId: getValue(item, "patientId"),
+                patientName: getValue(item, "patientName", "name") || "Unknown patient",
+                doctorName: getValue(item, "doctorName", "doctor"),
+                appointmentDate: date,
+                appointmentTime: getValue(item, "appointmentTime", "time"),
+                consultationType: getValue(item, "consultationType", "type") || "Consultation",
+                consultationMode: getValue(item, "consultationMode", "mode"),
+                reason: getValue(item, "reason"),
+                rawStatus: rawStatus,
+                displayStatus: normalizeStatus(rawStatus, date)
+            };
+        });
+
+        updateDoctorFilter();
+        updateStatistics();
+        renderAppointments(allAppointments);
+
+    } catch (error) {
+        console.error("Unable to load appointments:", error);
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    Unable to load appointments. Check that Spring Boot
+                    is running and /api/appointments is accessible.
+                </td>
+            </tr>`;
+
+        document.getElementById("totalAppointments").textContent = "Unavailable";
+        document.getElementById("completedAppointments").textContent = "Unavailable";
+        document.getElementById("upcomingAppointments").textContent = "Unavailable";
+        document.getElementById("cancelledAppointments").textContent = "Unavailable";
+        document.getElementById("appointmentCount").textContent = "Unavailable";
+    }
+}
+
+function updateDoctorFilter() {
+    const select = document.getElementById("doctorFilter");
+    const doctors = [...new Set(
+        allAppointments.map(a => a.doctorName).filter(Boolean)
+    )];
+
+    select.innerHTML = '<option value="all">All Doctors</option>';
+
+    if (doctors.length === 0) {
+        select.innerHTML +=
+            '<option value="unavailable">Doctor not available in records</option>';
+        return;
+    }
+
+    doctors.forEach(doctor => {
+        const option = document.createElement("option");
+        option.value = doctor;
+        option.textContent = doctor;
+        select.appendChild(option);
+    });
+}
+
+function renderAppointments(appointments) {
+    const table = document.getElementById("appointmentTable");
+    const noAppointments = document.getElementById("noAppointments");
+
+    table.innerHTML = "";
+
+    document.getElementById("appointmentCount").textContent =
+        appointments.length +
+        (appointments.length === 1 ? " appointment" : " appointments");
+
+    noAppointments.style.display = appointments.length === 0 ? "block" : "none";
+
+    appointments.forEach(appointment => {
+        const patient = appointment.patientName;
+        const doctor = appointment.doctorName || "Not available";
+        const status = appointment.displayStatus;
+
+        let statusClass = "upcoming";
+        if (status === "Completed") statusClass = "completed";
+        if (status === "Cancelled") statusClass = "cancelled";
+
+        const dateTime = [
+            formatDate(appointment.appointmentDate),
+            appointment.appointmentTime || "Time not available"
+        ];
+
+        const row = document.createElement("tr");
+
+        row.dataset.patient = patient.toLowerCase();
+        row.dataset.doctor = doctor.toLowerCase();
+        row.dataset.date = appointment.appointmentDate;
+        row.dataset.status = status;
+
+        row.innerHTML = `
+            <td>
+                <div class="person-info">
+                    <div class="avatar patient">${escapeHtml(getInitials(patient))}</div>
+                    <div>
+                        <strong>${escapeHtml(patient)}</strong>
+                        <small>Patient ID: ${escapeHtml(appointment.patientId || "Not available")}</small>
+                    </div>
+                </div>
+            </td>
+            <td>
+                <div class="doctor-name">${escapeHtml(doctor)}</div>
+                <small>Doctor details not available</small>
+            </td>
+            <td>
+                <strong>${escapeHtml(dateTime[0])}</strong>
+                <small>${escapeHtml(dateTime[1])}</small>
+            </td>
+            <td>
+                <span class="appointment-type">${escapeHtml(appointment.consultationType)}</span>
+                ${appointment.consultationMode
+                    ? `<small>${escapeHtml(appointment.consultationMode)}</small>`
+                    : ""}
+            </td>
+            <td>
+                <span class="status ${statusClass}">${escapeHtml(status)}</span>
+            </td>
+            <td>
+                <div class="actions">
+                    <button type="button" title="View"
+                        data-action="view" data-id="${escapeHtml(appointment.id)}">👁</button>
+                    <button type="button" title="Edit"
+                        data-action="edit" data-id="${escapeHtml(appointment.id)}">✏️</button>
+                    <button type="button" title="Cancel"
+                        data-action="cancel" data-id="${escapeHtml(appointment.id)}">✕</button>
+                </div>
+            </td>`;
+
+        table.appendChild(row);
+    });
+
+    filterAppointments();
+}
+
+function filterAppointments() {
+    const search = document.getElementById("searchInput").value.trim().toLowerCase();
+    const date = document.getElementById("dateFilter").value;
+    const doctor = document.getElementById("doctorFilter").value;
+    const status = document.getElementById("statusFilter").value;
+
+    const filtered = allAppointments.filter(appointment => {
+        const matchesSearch =
+            appointment.patientName.toLowerCase().includes(search) ||
+            appointment.doctorName.toLowerCase().includes(search);
+
+        const matchesDate =
+            !date || appointment.appointmentDate === date;
+
+        const matchesDoctor =
+            doctor === "all" ||
+            (doctor === "unavailable" && !appointment.doctorName) ||
+            appointment.doctorName === doctor;
+
+        const matchesStatus =
+            status === "all" || appointment.displayStatus === status;
+
+        return matchesSearch && matchesDate && matchesDoctor && matchesStatus;
+    });
+
+    document.querySelectorAll("#appointmentTable tr").forEach(row => {
+        row.style.display = filtered.some(a =>
+            String(a.id) === row.querySelector("[data-id]")?.dataset.id
+        ) ? "" : "none";
+    });
+
+    document.getElementById("appointmentCount").textContent =
+        filtered.length +
+        (filtered.length === 1 ? " appointment" : " appointments");
+
+    document.getElementById("noAppointments").style.display =
+        filtered.length === 0 ? "block" : "none";
+}
+
+function resetFilters() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("dateFilter").value = "";
+    document.getElementById("doctorFilter").value = "all";
+    document.getElementById("statusFilter").value = "all";
+    filterAppointments();
+}
+
+function addAppointment() {
+    alert(
+        "Appointment creation is not connected to the admin page yet. " +
+        "Use the existing appointment booking flow."
+    );
+}
+
+function viewAppointment(id) {
+    const appointment = allAppointments.find(a => String(a.id) === String(id));
+
+    if (!appointment) {
+        alert("Appointment details could not be found.");
+        return;
+    }
+
+    alert(
+        "Appointment Details\n\n" +
+        "Appointment ID: " + (appointment.id || "Not available") +
+        "\nPatient: " + appointment.patientName +
+        "\nPatient ID: " + (appointment.patientId || "Not available") +
+        "\nDoctor: " + (appointment.doctorName || "Not available") +
+        "\nDate: " + formatDate(appointment.appointmentDate) +
+        "\nTime: " + (appointment.appointmentTime || "Not available") +
+        "\nType: " + appointment.consultationType +
+        "\nMode: " + (appointment.consultationMode || "Not available") +
+        "\nStatus: " + appointment.displayStatus +
+        "\nReason: " + (appointment.reason || "Not available")
+    );
+}
+
+function editAppointment(id) {
+    alert(
+        "Editing appointment " + (id || "") +
+        " requires a backend update endpoint. No changes have been saved."
+    );
+}
+
+function cancelAppointment(id) {
+    const appointment = allAppointments.find(a => String(a.id) === String(id));
+
+    if (!appointment) {
+        alert("Appointment could not be found.");
+        return;
+    }
+
+    if (appointment.displayStatus === "Cancelled") {
+        alert("This appointment is already cancelled.");
+        return;
+    }
+
+    alert(
+        "Cancellation is not connected to a backend update endpoint yet. " +
+        "The appointment has not been changed."
+    );
+}
+
+document.getElementById("appointmentTable").addEventListener("click", event => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    const id = button.dataset.id;
+
+    if (button.dataset.action === "view") viewAppointment(id);
+    if (button.dataset.action === "edit") editAppointment(id);
+    if (button.dataset.action === "cancel") cancelAppointment(id);
+});
+
+function logoutAdmin(event) {
+    event.preventDefault();
+    localStorage.removeItem("userId");
+    localStorage.removeItem("role");
+    window.location.href = "../login.html";
+}
+
+loadAppointments();
+</script>
+</body>
+</html>
+```

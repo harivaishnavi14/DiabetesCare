@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - DiabetesCare+</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="logo">
+        <div class="logo-icon">+</div>
+        <span>DiabetesCare+</span>
+    </div>
+
+    <div class="admin-profile">
+        <div class="admin-avatar">AD</div>
+        <div>
+            <h3>Admin</h3>
+            <p>System Administrator</p>
+        </div>
+    </div>
+
+    <nav class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item active"><span>🏠</span> Dashboard</a>
+        <a href="users.html" class="menu-item"><span>👥</span> Users</a>
+        <a href="doctors.html" class="menu-item"><span>👨‍⚕️</span> Doctors</a>
+        <a href="patients.html" class="menu-item"><span>🧑</span> Patients</a>
+        <a href="appointments.html" class="menu-item"><span>📅</span> Appointments</a>
+        <a href="reports.html" class="menu-item"><span>📊</span> Reports</a>
+        <a href="settings.html" class="menu-item"><span>⚙️</span> Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="#" class="menu-item" onclick="logout(); return false;">
+            <span>🚪</span> Logout
+        </a>
+    </div>
+</aside>
+
+<main class="main-content">
+    <header class="top-header">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Monitor and manage the DiabetesCare+ system.</p>
+        </div>
+        <div class="header-admin">
+            <div class="header-avatar">AD</div>
+            <div>
+                <strong>Admin</strong>
+                <small>System Administrator</small>
+            </div>
+        </div>
+    </header>
+
+    <section class="content">
+        <div class="welcome-card">
+            <div>
+                <h2>Welcome, Admin 👋</h2>
+                <p>Here's an overview of your DiabetesCare+ platform today.</p>
+            </div>
+            <div class="welcome-date" id="welcomeDate"></div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">👥</div>
+                <div>
+                    <span>Total Users</span>
+                    <h2 id="totalUsers">Loading...</h2>
+                    <p>Registered accounts</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">👨‍⚕️</div>
+                <div>
+                    <span>Total Doctors</span>
+                    <h2 id="totalDoctors">Loading...</h2>
+                    <p>Registered doctors</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">🧑</div>
+                <div>
+                    <span>Total Patients</span>
+                    <h2 id="totalPatients">Loading...</h2>
+                    <p>Registered patients</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">📅</div>
+                <div>
+                    <span>Appointments</span>
+                    <h2 id="totalAppointments">Loading...</h2>
+                    <p>Total saved appointments</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="secondary-grid">
+            <div class="mini-card">
+                <div class="mini-icon green">✓</div>
+                <div>
+                    <span>Active Users</span>
+                    <strong id="activeUsers">Not tracked</strong>
+                </div>
+            </div>
+
+            <div class="mini-card">
+                <div class="mini-icon orange">!</div>
+                <div>
+                    <span>Pending Doctor Approvals</span>
+                    <strong>Not configured</strong>
+                </div>
+            </div>
+
+            <div class="mini-card">
+                <div class="mini-icon blue">📋</div>
+                <div>
+                    <span>Health Reports</span>
+                    <strong>Not configured</strong>
+                </div>
+            </div>
+
+            <div class="mini-card">
+                <div class="mini-icon red">⚠</div>
+                <div>
+                    <span>System Alerts</span>
+                    <strong>Not configured</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Recent Appointments</h2>
+                        <p>Latest appointments in the system</p>
+                    </div>
+                    <a href="appointments.html">View All</a>
+                </div>
+                <div class="appointment-list" id="recentAppointments">
+                    <p>Loading appointments...</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Registered Doctors</h2>
+                        <p>Doctors registered in the system</p>
+                    </div>
+                    <a href="doctors.html">View All</a>
+                </div>
+                <div class="doctor-list" id="registeredDoctors">
+                    <p>Loading doctors...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>User Distribution</h2>
+                        <p>Registered users by role</p>
+                    </div>
+                </div>
+
+                <div class="distribution">
+                    <div class="distribution-row">
+                        <div class="distribution-label">
+                            <span class="dot blue"></span> Patients
+                        </div>
+                        <strong id="distributionPatients">0</strong>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar blue-bar" id="patientBar" style="width:0%"></div>
+                    </div>
+
+                    <div class="distribution-row">
+                        <div class="distribution-label">
+                            <span class="dot green"></span> Doctors
+                        </div>
+                        <strong id="distributionDoctors">0</strong>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar green-bar" id="doctorBar" style="width:0%"></div>
+                    </div>
+
+                    <div class="distribution-row">
+                        <div class="distribution-label">
+                            <span class="dot purple"></span> Admins
+                        </div>
+                        <strong id="distributionAdmins">0</strong>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar purple-bar" id="adminBar" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>System Information</h2>
+                        <p>Backend connection status</p>
+                    </div>
+                </div>
+
+                <div class="alert-list">
+                    <div class="alert-item info">
+                        <div class="alert-icon">i</div>
+                        <div>
+                            <strong id="backendStatus">Checking connection...</strong>
+                            <p>Spring Boot API on port 8080</p>
+                        </div>
+                    </div>
+
+                    <div class="alert-item info">
+                        <div class="alert-icon">i</div>
+                        <div>
+                            <strong id="databaseStatus">Checking data...</strong>
+                            <p>Counts are retrieved through the backend API.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-actions-card">
+            <div>
+                <h2>Quick Actions</h2>
+                <p>Manage common administrative tasks.</p>
+            </div>
+            <div class="quick-actions">
+                <button onclick="location.href='users.html'">👥 Manage Users</button>
+                <button onclick="location.href='doctors.html'">👨‍⚕️ Manage Doctors</button>
+                <button onclick="location.href='patients.html'">🧑 Manage Patients</button>
+                <button onclick="location.href='appointments.html'">📅 Appointments</button>
+                <button onclick="location.href='reports.html'">📊 View Reports</button>
+            </div>
+        </div>
+
+        <div class="prototype-note">
+            <strong>Notice:</strong>
+            User counts are retrieved from registered accounts.
+            Appointment counts are loaded separately.
+            Approval and account status tracking are not configured yet.
+        </div>
+    </section>
+</main>
+
+<script src="../auth.js"></script>
+<script>
+const API_URL = "http://localhost:8080/api";
+
+function logout() {
+    localStorage.removeItem("userId");
+    localStorage.removeItem("fullName");
+    localStorage.removeItem("email");
+    localStorage.removeItem("role");
+    window.location.href = "../login.html";
+}
+
+function checkAdminAccess() {
+    const userId = localStorage.getItem("userId");
+    const role = (localStorage.getItem("role") || "").trim().toLowerCase();
+
+    if (!userId || role !== "admin") {
+        alert("Please log in with an admin account.");
+        window.location.href = "../login.html";
+        return false;
+    }
+    return true;
+}
+
+async function getJson(url) {
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error("Request failed: " + response.status);
+    }
+    return response.json();
+}
+
+function setText(id, value) {
+    document.getElementById(id).textContent = value;
+}
+
+function updateDistribution(patients, doctors, admins) {
+    const total = patients + doctors + admins || 1;
+
+    setText("distributionPatients", patients);
+    setText("distributionDoctors", doctors);
+    setText("distributionAdmins", admins);
+
+    document.getElementById("patientBar").style.width =
+        (patients / total * 100) + "%";
+    document.getElementById("doctorBar").style.width =
+        (doctors / total * 100) + "%";
+    document.getElementById("adminBar").style.width =
+        (admins / total * 100) + "%";
+}
+
+function renderDoctors(doctors) {
+    const container = document.getElementById("registeredDoctors");
+    container.replaceChildren();
+
+    if (!doctors.length) {
+        container.textContent = "No registered doctors found.";
+        return;
+    }
+
+    doctors.slice(0, 4).forEach(doctor => {
+        const item = document.createElement("div");
+        item.className = "doctor-item";
+
+        const avatar = document.createElement("div");
+        avatar.className = "doctor-small-avatar";
+        avatar.textContent = String(doctor.fullName || "D")
+            .trim().split(/\s+/)
+            .map(word => word.charAt(0))
+            .join("").substring(0, 2).toUpperCase();
+
+        const info = document.createElement("div");
+        info.className = "doctor-info";
+
+        const name = document.createElement("h3");
+        name.textContent = doctor.fullName || "Unnamed doctor";
+
+        const email = document.createElement("p");
+        email.textContent = doctor.email || "";
+
+        info.append(name, email);
+        item.append(avatar, info);
+        container.appendChild(item);
+    });
+}
+
+function renderAppointments(appointments) {
+    const container = document.getElementById("recentAppointments");
+    container.replaceChildren();
+
+    if (!appointments.length) {
+        container.textContent = "No appointments have been saved yet.";
+        return;
+    }
+
+    appointments.slice(0, 4).forEach(appointment => {
+        const item = document.createElement("div");
+        item.className = "appointment-item";
+
+        const avatar = document.createElement("div");
+        avatar.className = "appointment-avatar";
+        avatar.textContent = String(appointment.patientName || "P")
+            .trim().split(/\s+/)
+            .map(word => word.charAt(0))
+            .join("").substring(0, 2).toUpperCase();
+
+        const info = document.createElement("div");
+        info.className = "appointment-info";
+
+        const patient = document.createElement("h3");
+        patient.textContent = appointment.patientName || "Patient";
+
+        const type = document.createElement("p");
+        type.textContent = appointment.consultationType || "Appointment";
+
+        info.append(patient, type);
+
+        const time = document.createElement("div");
+        time.className = "appointment-time";
+
+        const date = document.createElement("strong");
+        date.textContent = appointment.appointmentDate || "";
+
+        const hour = document.createElement("span");
+        hour.textContent = appointment.appointmentTime || "";
+        time.append(date, hour);
+
+        const status = document.createElement("span");
+        status.className = "status";
+        status.textContent = appointment.status || "Scheduled";
+
+        const state = String(appointment.status || "").toLowerCase();
+        status.classList.add(
+            state === "completed" ? "completed" :
+            state === "cancelled" ? "pending" : "upcoming"
+        );
+
+        item.append(avatar, info, time, status);
+        container.appendChild(item);
+    });
+}
+
+async function loadDashboard() {
+    setText("welcomeDate", new Date().toLocaleDateString(undefined, {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    }));
+
+    try {
+        const users = await getJson(API_URL + "/auth/users");
+
+        if (!Array.isArray(users)) {
+            throw new Error("Users API did not return a list.");
+        }
+
+        const doctors = users.filter(user =>
+            String(user.role || "").trim().toLowerCase() === "doctor"
+        );
+
+        const patients = users.filter(user =>
+            String(user.role || "").trim().toLowerCase() === "patient"
+        );
+
+        const admins = users.filter(user =>
+            String(user.role || "").trim().toLowerCase() === "admin"
+        );
+
+        setText("totalUsers", users.length);
+        setText("totalDoctors", doctors.length);
+        setText("totalPatients", patients.length);
+        setText("activeUsers", "Not tracked");
+
+        updateDistribution(patients.length, doctors.length, admins.length);
+        renderDoctors(doctors);
+
+        setText("backendStatus", "Backend connected");
+        setText("databaseStatus", "User data loaded successfully");
+
+    } catch (error) {
+        console.error("User loading error:", error);
+
+        setText("totalUsers", "Unavailable");
+        setText("totalDoctors", "Unavailable");
+        setText("totalPatients", "Unavailable");
+        setText("activeUsers", "Unavailable");
+        setText("backendStatus", "Backend connection failed");
+        setText("databaseStatus", "Could not load user data");
+
+        document.getElementById("registeredDoctors").textContent =
+            "Unable to load doctors. Check the backend connection.";
+    }
+
+    try {
+        const appointments = await getJson(API_URL + "/appointments");
+
+        if (!Array.isArray(appointments)) {
+            throw new Error("Appointments API did not return a list.");
+        }
+
+        setText("totalAppointments", appointments.length);
+        renderAppointments(appointments);
+
+    } catch (error) {
+        console.error("Appointment loading error:", error);
+        setText("totalAppointments", "Unavailable");
+        document.getElementById("recentAppointments").textContent =
+            "Unable to load appointments. Check the appointments API.";
+    }
+}
+
+if (checkAdminAccess()) {
+    loadDashboard();
+}
+</script>
+
+</body>
+</html>

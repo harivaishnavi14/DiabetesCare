@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Health Record - DiabetesCare+</title>
+    <link rel="stylesheet" href="patient-record.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">+</div>
+            <span>DiabetesCare+</span>
+        </div>
+
+        <div class="doctor-profile">
+            <div class="doctor-avatar">AK</div>
+
+            <div>
+                <h3>Dr. Arun Kumar</h3>
+                <p>Endocrinologist</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+    <a href="dashboard.html" class="menu-item">
+        <span>🏠</span>
+        Dashboard
+    </a>
+
+    <a href="patients.html" class="menu-item">
+        <span>👥</span>
+        My Patients
+    </a>
+
+    <a href="appointments.html" class="menu-item">
+        <span>📅</span>
+        Appointments
+    </a>
+
+    <a href="notes.html" class="menu-item">
+        <span>📝</span>
+        Doctor Notes
+    </a>
+
+    <a href="patient-record.html" class="menu-item active">
+        <span>📋</span>
+        Patient Records
+    </a>
+
+    <a href="profile.html" class="menu-item">
+        <span>👨‍⚕️</span>
+        My Profile
+    </a>
+
+</nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="menu-item">
+                <span>⚙️</span>
+                Settings
+            </a>
+
+            <a href="#" class="menu-item" onclick="logout()">
+                <span>🚪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header class="top-header">
+
+            <div>
+
+                <a href="patients.html" class="back-link">
+                    ← Back to Patients
+                </a>
+
+                <h1>Patient Health Record</h1>
+
+                <p>
+                    View and monitor the patient's health information.
+                </p>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="notification">
+                    🔔
+                    <span class="notification-dot"></span>
+                </div>
+
+                <button class="message-btn" onclick="messagePatient()">
+                    💬 Message Patient
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= PATIENT PROFILE ================= -->
+
+        <section class="patient-profile-card">
+
+            <div class="profile-left">
+
+                <div class="large-avatar">
+                    PS
+                </div>
+
+                <div class="patient-main-info">
+
+                    <div class="name-row">
+
+                        <h2>Priya S</h2>
+
+                        <span class="status-badge">
+                            Stable
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Patient ID: DC-1001
+                    </p>
+
+                    <div class="basic-info">
+
+                        <span>👤 24 Years</span>
+
+                        <span>⚧ Female</span>
+
+                        <span>🩸 Type 2 Diabetes</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-actions">
+
+                <button class="action-btn blue"
+                        onclick="addNote()">
+                    📝 Add Note
+                </button>
+
+                <button class="action-btn"
+                        onclick="generateReport()">
+                    📄 Generate Report
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HEALTH SUMMARY ================= -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+
+                <div class="summary-icon blue">
+                    🩸
+                </div>
+
+                <div>
+                    <p>Latest Blood Sugar</p>
+                    <h2>132 <small>mg/dL</small></h2>
+                    <span class="normal">
+                        Recent reading
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon green">
+                    ❤️
+                </div>
+
+                <div>
+                    <p>Health Score</p>
+                    <h2>84 <small>/ 100</small></h2>
+                    <span class="good">
+                        Good overall score
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon purple">
+                    💊
+                </div>
+
+                <div>
+                    <p>Medication Adherence</p>
+                    <h2>92<small>%</small></h2>
+                    <span class="good">
+                        This month
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon orange">
+                    📅
+                </div>
+
+                <div>
+                    <p>Last Consultation</p>
+                    <h2>Sep 12</h2>
+                    <span>
+                        2026
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BLOOD SUGAR + HEALTH SCORE ================= -->
+
+        <section class="two-column-grid">
+
+            <!-- Blood Sugar -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Blood Sugar Overview</h2>
+                        <p>Recent glucose readings</p>
+                    </div>
+
+                    <button onclick="viewGlucoseHistory()">
+                        View History
+                    </button>
+
+                </div>
+
+
+                <div class="chart-area">
+
+                    <div class="chart-y-axis">
+
+                        <span>200</span>
+                        <span>150</span>
+                        <span>100</span>
+                        <span>50</span>
+
+                    </div>
+
+                    <div class="chart">
+
+                        <div class="chart-line">
+
+                            <div class="point p1">
+                                <span>126</span>
+                            </div>
+
+                            <div class="point p2">
+                                <span>142</span>
+                            </div>
+
+                            <div class="point p3">
+                                <span>118</span>
+                            </div>
+
+                            <div class="point p4">
+                                <span>151</span>
+                            </div>
+
+                            <div class="point p5">
+                                <span>132</span>
+                            </div>
+
+                            <div class="point p6">
+                                <span>128</span>
+                            </div>
+
+                            <div class="point p7">
+                                <span>132</span>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-days">
+
+                            <span>Sep 13</span>
+                            <span>Sep 14</span>
+                            <span>Sep 15</span>
+                            <span>Sep 16</span>
+                            <span>Sep 17</span>
+                            <span>Sep 18</span>
+                            <span>Sep 19</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="reading-info">
+
+                    <div>
+                        <span>Weekly Average</span>
+                        <strong>133 mg/dL</strong>
+                    </div>
+
+                    <div>
+                        <span>Highest</span>
+                        <strong>151 mg/dL</strong>
+                    </div>
+
+                    <div>
+                        <span>Readings</span>
+                        <strong>24</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Health Score -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Health Score</h2>
+                        <p>Current health factors</p>
+                    </div>
+
+                    <button onclick="viewHealthScore()">
+                        Details
+                    </button>
+
+                </div>
+
+
+                <div class="health-score-main">
+
+                    <div class="score-circle">
+
+                        <div>
+                            <strong>84</strong>
+                            <span>/100</span>
+                        </div>
+
+                    </div>
+
+                    <div class="score-text">
+
+                        <h3>Good</h3>
+
+                        <p>
+                            Patient is maintaining
+                            healthy lifestyle habits.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="factor-list">
+
+                    <div class="factor">
+
+                        <span>🩸 Blood Sugar</span>
+
+                        <strong>86%</strong>
+
+                    </div>
+
+                    <div class="factor">
+
+                        <span>💊 Medication</span>
+
+                        <strong>92%</strong>
+
+                    </div>
+
+                    <div class="factor">
+
+                        <span>🥗 Nutrition</span>
+
+                        <strong>81%</strong>
+
+                    </div>
+
+                    <div class="factor">
+
+                        <span>🏃 Exercise</span>
+
+                        <strong>78%</strong>
+
+                    </div>
+
+                    <div class="factor">
+
+                        <span>😴 Sleep</span>
+
+                        <strong>85%</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HEALTH INFORMATION ================= -->
+
+        <section class="three-column-grid">
+
+            <!-- Medicines -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Medicines</h2>
+                        <p>Current medications</p>
+                    </div>
+
+                </div>
+
+
+                <div class="medicine-item">
+
+                    <div class="medicine-icon">
+                        💊
+                    </div>
+
+                    <div>
+                        <strong>Metformin</strong>
+                        <span>500 mg • Twice daily</span>
+                    </div>
+
+                    <span class="taken">
+                        Active
+                    </span>
+
+                </div>
+
+
+                <div class="medicine-item">
+
+                    <div class="medicine-icon">
+                        💊
+                    </div>
+
+                    <div>
+                        <strong>Glimepiride</strong>
+                        <span>1 mg • Once daily</span>
+                    </div>
+
+                    <span class="taken">
+                        Active
+                    </span>
+
+                </div>
+
+
+                <div class="medicine-adherence">
+
+                    <span>Adherence</span>
+
+                    <strong>92%</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Diet -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Diet & Nutrition</h2>
+                        <p>Today's information</p>
+                    </div>
+
+                </div>
+
+
+                <div class="nutrition-stat">
+
+                    <span>Calories</span>
+                    <strong>1,620 kcal</strong>
+
+                </div>
+
+                <div class="nutrition-stat">
+
+                    <span>Water</span>
+                    <strong>1.8 L</strong>
+
+                </div>
+
+                <div class="nutrition-stat">
+
+                    <span>Healthy Meals</span>
+                    <strong>3 / 3</strong>
+
+                </div>
+
+                <div class="nutrition-stat">
+
+                    <span>Nutrition Score</span>
+                    <strong class="green-text">86%</strong>
+
+                </div>
+
+
+                <div class="tip-box">
+
+                    💡 Patient is maintaining
+                    a balanced diet today.
+
+                </div>
+
+            </div>
+
+
+            <!-- Exercise / Sleep -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Activity & Sleep</h2>
+                        <p>Today's information</p>
+                    </div>
+
+                </div>
+
+
+                <div class="activity-stat">
+
+                    <span>🏃 Exercise</span>
+                    <strong>35 min</strong>
+
+                </div>
+
+                <div class="activity-stat">
+
+                    <span>👟 Steps</span>
+                    <strong>6,420</strong>
+
+                </div>
+
+                <div class="activity-stat">
+
+                    <span>😴 Sleep</span>
+                    <strong>7.4 hrs</strong>
+
+                </div>
+
+                <div class="activity-stat">
+
+                    <span>💧 Water</span>
+                    <strong>1.8 L</strong>
+
+                </div>
+
+
+                <div class="activity-progress">
+
+                    <div class="progress-header">
+
+                        <span>Daily Activity Goal</span>
+                        <strong>70%</strong>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DOCTOR NOTES ================= -->
+
+        <section class="dashboard-card doctor-notes">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Doctor Notes</h2>
+                    <p>Recent clinical observations</p>
+                </div>
+
+                <button onclick="addNote()">
+                    + Add Note
+                </button>
+
+            </div>
+
+
+            <div class="note">
+
+                <div class="note-date">
+                    Sep 12, 2026
+                </div>
+
+                <div class="note-content">
+
+                    <strong>
+                        Dr. Arun Kumar
+                    </strong>
+
+                    <p>
+                        Patient is maintaining good medication
+                        adherence. Continue current lifestyle
+                        routine and monitor blood sugar regularly.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="note">
+
+                <div class="note-date">
+                    Aug 29, 2026
+                </div>
+
+                <div class="note-content">
+
+                    <strong>
+                        Dr. Arun Kumar
+                    </strong>
+
+                    <p>
+                        Discussed importance of regular exercise,
+                        hydration and maintaining a balanced diet.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RECENT REPORTS ================= -->
+
+        <section class="dashboard-card reports-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Recent Reports</h2>
+                    <p>Patient health reports</p>
+                </div>
+
+                <button onclick="generateReport()">
+                    Generate Report
+                </button>
+
+            </div>
+
+
+            <div class="report-row">
+
+                <div class="report-icon">
+                    📄
+                </div>
+
+                <div class="report-info">
+
+                    <strong>
+                        Weekly Health Report
+                    </strong>
+
+                    <span>
+                        September 13 - September 19, 2026
+                    </span>
+
+                </div>
+
+                <button onclick="viewReport()">
+                    View
+                </button>
+
+                <button onclick="downloadReport()">
+                    Download
+                </button>
+
+            </div>
+
+
+            <div class="report-row">
+
+                <div class="report-icon">
+                    📄
+                </div>
+
+                <div class="report-info">
+
+                    <strong>
+                        Monthly Health Report
+                    </strong>
+
+                    <span>
+                        August 2026
+                    </span>
+
+                </div>
+
+                <button onclick="viewReport()">
+                    View
+                </button>
+
+                <button onclick="downloadReport()">
+                    Download
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROTOTYPE NOTICE ================= -->
+
+        <div class="prototype-note">
+
+            <strong>Prototype Notice:</strong>
+
+            All patient information, glucose readings,
+            health scores, medicines, nutrition data,
+            exercise data and reports displayed on this page
+            are sample data for demonstration purposes.
+            In the final system, this information will be
+            retrieved securely from the database.
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        function messagePatient() {
+
+            alert(
+                "Messaging feature will be connected to the backend."
+            );
+
+        }
+
+
+        function addNote() {
+
+            alert(
+                "Doctor Note form will be connected to the backend."
+            );
+
+        }
+
+
+        function generateReport() {
+
+            alert(
+                "Patient health report will be generated from database records."
+            );
+
+        }
+
+
+        function viewGlucoseHistory() {
+
+            alert(
+                "Detailed blood sugar history will open here."
+            );
+
+        }
+
+
+        function viewHealthScore() {
+
+            alert(
+                "Detailed health score analysis will open here."
+            );
+
+        }
+
+
+        function viewReport() {
+
+            alert(
+                "The selected report will be opened."
+            );
+
+        }
+
+
+        function downloadReport() {
+
+            alert(
+                "Report download will be connected to the backend."
+            );
+
+        }
+
+
+        function logout() {
+
+            const confirmLogout =
+                confirm("Are you sure you want to logout?");
+
+            if (confirmLogout) {
+
+                alert("You have been logged out.");
+
+                window.location.href = "../login.html";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

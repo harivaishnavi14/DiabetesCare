@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Patients - DiabetesCare+</title>
+    <link rel="stylesheet" href="patients.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="logo">
+        <div class="logo-icon">+</div>
+        <span>DiabetesCare+</span>
+    </div>
+
+    <div class="doctor-profile">
+        <div class="doctor-avatar">AK</div>
+        <div>
+            <h3>Doctor</h3>
+            <p>Endocrinologist</p>
+        </div>
+    </div>
+
+    <nav class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><span>🏠</span> Dashboard</a>
+        <a href="patients.html" class="menu-item active"><span>👥</span> My Patients</a>
+        <a href="appointments.html" class="menu-item"><span>📅</span> Appointments</a>
+        <a href="notes.html" class="menu-item"><span>📝</span> Doctor Notes</a>
+        <a href="profile.html" class="menu-item"><span>👨‍⚕️</span> My Profile</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="#" class="menu-item"><span>⚙️</span> Settings</a>
+        <a href="#" class="menu-item" onclick="logout(); return false;">
+            <span>🚪</span> Logout
+        </a>
+    </div>
+</aside>
+
+<main class="main-content">
+    <header class="top-header">
+        <div>
+            <h1>My Patients</h1>
+            <p>Manage and monitor your registered patients.</p>
+        </div>
+
+        <div class="header-right">
+            <div class="notification">
+                🔔
+                <span class="notification-dot"></span>
+            </div>
+            <div class="doctor-mini">
+                <div class="mini-avatar">D</div>
+                <div>
+                    <strong>Doctor</strong>
+                    <span>Endocrinologist</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon blue">👥</div>
+            <div>
+                <p>Total Patients</p>
+                <h2 id="totalPatients">0</h2>
+                <span>Registered patients</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon green">❤️</div>
+            <div>
+                <p>Stable</p>
+                <h2 id="stablePatients">—</h2>
+                <span>Requires health-data integration</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon orange">⚠️</div>
+            <div>
+                <p>Monitoring</p>
+                <h2 id="monitoringPatients">—</h2>
+                <span>Requires health-data integration</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon red">!</div>
+            <div>
+                <p>Need Review</p>
+                <h2 id="reviewPatients">—</h2>
+                <span>Requires health-data integration</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="patients-card">
+        <div class="card-top">
+            <div>
+                <h2>Patient List</h2>
+                <p>View and manage patient health information</p>
+            </div>
+            <button class="add-patient-btn" onclick="addPatient()">
+                + Add Patient
+            </button>
+        </div>
+
+        <div class="filters">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput"
+                    placeholder="Search by patient name or email..."
+                    oninput="applyFilters()">
+            </div>
+
+            <select id="statusFilter" onchange="applyFilters()">
+                <option value="all">All Patients</option>
+                <option value="stable">Stable</option>
+                <option value="monitoring">Monitoring</option>
+                <option value="review">Need Review</option>
+            </select>
+
+            <select id="sortFilter" onchange="applyFilters()">
+                <option value="name">Sort: Name</option>
+                <option value="score">Sort: Health Score</option>
+                <option value="recent">Sort: Recently Updated</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table id="patientsTable">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Age</th>
+                        <th>Last Sugar</th>
+                        <th>Health Score</th>
+                        <th>Medication</th>
+                        <th>Status</th>
+                        <th>Last Updated</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="patientsTableBody">
+                    <tr><td colspan="8">Loading registered patients...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <span id="patientCountText">Loading patients...</span>
+            <div class="page-buttons"></div>
+        </div>
+    </section>
+
+    <div class="prototype-note">
+        <strong>Notice:</strong>
+        Patient names, email addresses and ages are loaded from registered
+        accounts. Glucose, health scores and medication adherence will appear
+        when the corresponding patient health data is connected.
+    </div>
+</main>
+
+<script>
+const API_URL = "http://localhost:8080/api/auth/patients";
+let allPatients = [];
+
+async function loadPatients() {
+    const tbody = document.getElementById("patientsTableBody");
+
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("Unexpected server response");
+        }
+
+        allPatients = data;
+        renderPatients();
+    } catch (error) {
+        console.error("Unable to load patients:", error);
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="8">
+                    Could not load patients. Check whether the backend is running.
+                </td>
+            </tr>`;
+
+        document.getElementById("totalPatients").textContent = "—";
+        document.getElementById("patientCountText").textContent =
+            "Unable to load patients";
+    }
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function initials(name) {
+    return String(name || "P")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part.charAt(0))
+        .join("")
+        .toUpperCase();
+}
+
+function renderPatients() {
+    const tbody = document.getElementById("patientsTableBody");
+    const search = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+    const status = document.getElementById("statusFilter").value;
+    const sort = document.getElementById("sortFilter").value;
+
+    let patients = allPatients.filter(patient => {
+        const name = String(patient.fullName || "").toLowerCase();
+        const email = String(patient.email || "").toLowerCase();
+        return name.includes(search) || email.includes(search);
+    });
+
+    patients.sort((a, b) =>
+        String(a.fullName || "").localeCompare(String(b.fullName || ""))
+    );
+
+    document.getElementById("totalPatients").textContent = allPatients.length;
+
+    if (patients.length === 0) {
+        tbody.innerHTML = `
+            <tr><td colspan="8">No registered patients found.</td></tr>`;
+        document.getElementById("patientCountText").textContent =
+            "Showing 0 patients";
+        return;
+    }
+
+    tbody.innerHTML = patients.map(patient => {
+        const name = escapeHTML(patient.fullName || "Unnamed patient");
+        const email = escapeHTML(patient.email || "No email");
+        const age = patient.age == null ? "—" : escapeHTML(patient.age);
+        const id = Number(patient.id);
+        const safeId = Number.isSafeInteger(id) && id > 0 ? id : 0;
+
+        return `
+            <tr data-patient-id="${safeId}">
+                <td>
+                    <div class="patient-info">
+                        <div class="patient-avatar">
+                            ${escapeHTML(initials(patient.fullName))}
+                        </div>
+                        <div>
+                            <strong>${name}</strong>
+                            <span>${email}</span>
+                        </div>
+                    </div>
+                </td>
+                <td>${age}</td>
+                <td>—</td>
+                <td><div class="score"><strong>—</strong><span>/100</span></div></td>
+                <td><span class="adherence">—</span></td>
+                <td><span class="status">Not assessed</span></td>
+                <td>—</td>
+                <td>
+                    <button type="button" class="view-btn"
+                        onclick="viewPatient(${safeId})">
+                        View
+                    </button>
+                </td>
+            </tr>`;
+    }).join("");
+
+    if (status !== "all") {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="8">
+                    Health status is not connected yet. Choose "All Patients".
+                </td>
+            </tr>`;
+    }
+
+    document.getElementById("patientCountText").textContent =
+        `Showing ${patients.length} of ${allPatients.length} patients`;
+}
+
+function applyFilters() {
+    renderPatients();
+}
+
+function viewPatient(patientId) {
+    const patient = allPatients.find(
+        item => Number(item.id) === Number(patientId)
+    );
+
+    if (!patient) {
+        alert("Patient not found. Please refresh the page.");
+        return;
+    }
+
+    if (!Number.isSafeInteger(Number(patient.id)) || Number(patient.id) <= 0) {
+        alert("Invalid patient ID.");
+        return;
+    }
+
+    window.location.href =
+        "patient-record.html?patientId=" +
+        encodeURIComponent(patient.id);
+}
+
+function addPatient() {
+    alert(
+        "Patients should register through the registration page. " +
+        "Registered accounts will appear here automatically."
+    );
+}
+
+function logout() {
+    if (confirm("Are you sure you want to logout?")) {
+        localStorage.removeItem("userId");
+        localStorage.removeItem("role");
+        window.location.href = "../login.html";
+    }
+}
+
+loadPatients();
+</script>
+
+</body>
+</html>

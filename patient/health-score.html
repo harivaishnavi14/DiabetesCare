@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Score - DiabetesCare+</title>
+    <link rel="stylesheet" href="health-score.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>🩺</span>
+            DiabetesCare+
+        </div>
+
+        <nav>
+            <a href="dashboard.html">🏠 Dashboard</a>
+            <a href="glucose.html">🩸 Blood Sugar</a>
+            <a href="medicines.html">💊 Medicines</a>
+            <a href="diet.html">🥗 Diet & Nutrition</a>
+            <a href="exercise.html">🏃 Exercise</a>
+            <a href="sleep.html">😴 Sleep & Water</a>
+            <a href="health-score.html" class="active">❤️ Health Score</a>
+            <a href="reports.html">📊 Reports</a>
+            <a href="doctor.html">👨‍⚕️ My Doctor</a>
+            <a href="settings.html">⚙️ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="profile-mini">
+
+                <div class="profile-icon">PS</div>
+
+                <div>
+                    <strong>Priya S</strong>
+                    <small>Patient</small>
+                </div>
+
+            </div>
+
+            <button class="logout-btn">↪ Logout</button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div>
+                <h1>Health Score</h1>
+                <p>Understand your overall health and lifestyle progress</p>
+            </div>
+
+            <div class="header-right">
+
+                <span class="date">
+                    Saturday, September 19, 2026
+                </span>
+
+                <div class="notification">
+                    🔔
+                    <span class="notification-dot"></span>
+                </div>
+
+                <div class="user-profile">
+
+                    <div class="profile-icon">PS</div>
+
+                    <div>
+                        <strong>Priya S</strong>
+                        <small>Patient</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- HEALTH SCORE HERO -->
+        <section class="score-section">
+
+            <div class="score-card">
+
+                <div class="score-circle">
+
+                    <div class="score-inner">
+                        <strong>50</strong>
+                        <span>/ 100</span>
+                    </div>
+
+                </div>
+
+                <div class="score-info">
+
+                    <span class="score-label">YOUR HEALTH SCORE</span>
+
+                    <h2>Good Progress</h2>
+
+                    <p>
+                        Your recent health and lifestyle records show
+                        positive progress.
+                    </p>
+
+                    <div class="score-change">
+                        ↑ 6 points
+                        <span>compared with last week</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="score-summary">
+
+                <div class="summary-row">
+                    <span>This Week</span>
+                    <strong>84</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Last Week</span>
+                    <strong>78</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Monthly Average</span>
+                    <strong>81</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Goal</span>
+                    <strong>90+</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HEALTH FACTORS -->
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Health Factors</h2>
+                    <p>Your score is based on different lifestyle factors</p>
+                </div>
+
+                <span class="card-icon">❤️</span>
+
+            </div>
+
+
+            <div class="factor-grid">
+
+                <!-- BLOOD SUGAR -->
+                <div class="factor-card">
+
+                    <div class="factor-top">
+
+                        <div class="factor-icon glucose">
+                            🩸
+                        </div>
+
+                        <div>
+                            <h3>Blood Sugar</h3>
+                            <span>Weight: 30%</span>
+                        </div>
+
+                        <strong class="factor-score">88</strong>
+
+                    </div>
+
+                    <div class="factor-progress">
+                        <div class="factor-fill glucose-fill"></div>
+                    </div>
+
+                    <p>
+                        Recent readings are being tracked consistently.
+                    </p>
+
+                </div>
+
+
+                <!-- MEDICINES -->
+                <div class="factor-card">
+
+                    <div class="factor-top">
+
+                        <div class="factor-icon medicine">
+                            💊
+                        </div>
+
+                        <div>
+                            <h3>Medication</h3>
+                            <span>Weight: 20%</span>
+                        </div>
+
+                        <strong class="factor-score">92</strong>
+
+                    </div>
+
+                    <div class="factor-progress">
+                        <div class="factor-fill medicine-fill"></div>
+                    </div>
+
+                    <p>
+                        Your recorded medication adherence is good.
+                    </p>
+
+                </div>
+
+
+                <!-- DIET -->
+                <div class="factor-card">
+
+                    <div class="factor-top">
+
+                        <div class="factor-icon diet">
+                            🥗
+                        </div>
+
+                        <div>
+                            <h3>Nutrition</h3>
+                            <span>Weight: 15%</span>
+                        </div>
+
+                        <strong class="factor-score">82</strong>
+
+                    </div>
+
+                    <div class="factor-progress">
+                        <div class="factor-fill diet-fill"></div>
+                    </div>
+
+                    <p>
+                        Continue recording balanced meals regularly.
+                    </p>
+
+                </div>
+
+
+                <!-- EXERCISE -->
+                <div class="factor-card">
+
+                    <div class="factor-top">
+
+                        <div class="factor-icon exercise">
+                            🏃
+                        </div>
+
+                        <div>
+                            <h3>Exercise</h3>
+                            <span>Weight: 15%</span>
+                        </div>
+
+                        <strong class="factor-score">86</strong>
+
+                    </div>
+
+                    <div class="factor-progress">
+                        <div class="factor-fill exercise-fill"></div>
+                    </div>
+
+                    <p>
+                        Your activity level shows consistent progress.
+                    </p>
+
+                </div>
+
+
+                <!-- SLEEP -->
+                <div class="factor-card">
+
+                    <div class="factor-top">
+
+                        <div class="factor-icon sleep">
+                            😴
+                        </div>
+
+                        <div>
+                            <h3>Sleep</h3>
+                            <span>Weight: 10%</span>
+                        </div>
+
+                        <strong class="factor-score">80</strong>
+
+                    </div>
+
+                    <div class="factor-progress">
+                        <div class="factor-fill sleep-fill"></div>
+                    </div>
+
+                    <p>
+                        Try to maintain a consistent sleep routine.
+                    </p>
+
+                </div>
+
+
+                <!-- WATER -->
+                <div class="factor-card">
+
+                    <div class="factor-top">
+
+                        <div class="factor-icon water">
+                            💧
+                        </div>
+
+                        <div>
+                            <h3>Hydration</h3>
+                            <span>Weight: 10%</span>
+                        </div>
+
+                        <strong class="factor-score">75</strong>
+
+                    </div>
+
+                    <div class="factor-progress">
+                        <div class="factor-fill water-fill"></div>
+                    </div>
+
+                    <p>
+                        Your hydration goal can be improved.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEEKLY PROGRESS -->
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Weekly Health Score</h2>
+                    <p>Your score during the last seven days</p>
+                </div>
+
+                <span class="card-icon">📈</span>
+
+            </div>
+
+
+            <div class="weekly-chart">
+
+                <div class="chart-column">
+                    <span class="chart-value">76</span>
+                    <div class="chart-bar" style="height: 76%;"></div>
+                    <span class="chart-day">Mon</span>
+                </div>
+
+                <div class="chart-column">
+                    <span class="chart-value">79</span>
+                    <div class="chart-bar" style="height: 79%;"></div>
+                    <span class="chart-day">Tue</span>
+                </div>
+
+                <div class="chart-column">
+                    <span class="chart-value">81</span>
+                    <div class="chart-bar" style="height: 81%;"></div>
+                    <span class="chart-day">Wed</span>
+                </div>
+
+                <div class="chart-column">
+                    <span class="chart-value">80</span>
+                    <div class="chart-bar" style="height: 80%;"></div>
+                    <span class="chart-day">Thu</span>
+                </div>
+
+                <div class="chart-column">
+                    <span class="chart-value">83</span>
+                    <div class="chart-bar" style="height: 83%;"></div>
+                    <span class="chart-day">Fri</span>
+                </div>
+
+                <div class="chart-column today-column">
+                    <span class="chart-value">84</span>
+                    <div class="chart-bar today-bar" style="height: 84%;"></div>
+                    <span class="chart-day">Sat</span>
+                </div>
+
+                <div class="chart-column">
+                    <span class="chart-value">81</span>
+                    <div class="chart-bar" style="height: 81%;"></div>
+                    <span class="chart-day">Sun</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUGGESTIONS -->
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Personalized Suggestions</h2>
+                    <p>Areas that may help improve your tracking score</p>
+                </div>
+
+                <span class="card-icon">💡</span>
+
+            </div>
+
+
+            <div class="suggestions-grid">
+
+                <div class="suggestion">
+
+                    <div class="suggestion-icon">
+                        💧
+                    </div>
+
+                    <div>
+                        <h3>Improve Hydration</h3>
+                        <p>
+                            You have recorded 1.75 L of your 2.5 L
+                            sample daily goal.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="suggestion">
+
+                    <div class="suggestion-icon">
+                        😴
+                    </div>
+
+                    <div>
+                        <h3>Maintain Sleep Routine</h3>
+                        <p>
+                            Continue recording your bedtime and
+                            wake-up time consistently.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="suggestion">
+
+                    <div class="suggestion-icon">
+                        🏃
+                    </div>
+
+                    <div>
+                        <h3>Keep Active</h3>
+                        <p>
+                            Continue recording your daily physical
+                            activity and exercise.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="suggestion">
+
+                    <div class="suggestion-icon">
+                        🥗
+                    </div>
+
+                    <div>
+                        <h3>Track Meals</h3>
+                        <p>
+                            Regular meal tracking can help you
+                            understand your lifestyle patterns.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION NOTE -->
+        <section class="info-note">
+
+            <div class="info-icon">ℹ️</div>
+
+            <div>
+                <h3>About Your Health Score</h3>
+
+                <p>
+                    The Health Score shown here is a prototype score
+                    calculated from sample lifestyle tracking data.
+                    It is not a medical diagnosis or a replacement for
+                    professional medical advice.
+                </p>
+            </div>
+
+        </section>
+
+
+        <p class="sample-note">
+            DiabetesCare+ Prototype • Sample data for demonstration
+        </p>
+
+    </main>
+
+
+    <script>
+
+        document
+            .querySelector(".logout-btn")
+            .addEventListener("click", function () {
+
+                alert(
+                    "Logout functionality will be connected to the backend later."
+                );
+
+            });
+
+    </script>
+    <script>
+async function calculateHealthScore() {
+    const userId = localStorage.getItem("userId");
+
+    if (!userId) {
+        console.log("User ID not found");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `http://localhost:8080/api/health-score/calculate/${userId}`,
+            { method: "POST" }
+        );
+
+        if (!response.ok) {
+            console.log("Health score calculation failed");
+            return;
+        }
+
+        const result = await response.json();
+
+        document.querySelector(".score-inner strong").textContent = result.score;
+
+        const summaryScore = document.querySelector(
+            ".score-summary .summary-row:first-child strong"
+        );
+
+        if (summaryScore) {
+            summaryScore.textContent = result.score;
+        }
+
+        const factorScores = document.querySelectorAll(".factor-score");
+
+        const scores = [
+            result.glucoseScore,
+            result.medicationScore,
+            result.nutritionScore,
+            result.exerciseScore,
+            result.sleepScore,
+            result.hydrationScore
+        ];
+
+        factorScores.forEach((element, index) => {
+            if (scores[index] !== undefined) {
+                element.textContent = scores[index];
+            }
+        });
+
+        console.log("Health score updated:", result);
+
+    } catch (error) {
+        console.error("Unable to connect to backend:", error);
+    }
+}
+
+calculateHealthScore();
+
+</script>
+
+</body>
+</html>

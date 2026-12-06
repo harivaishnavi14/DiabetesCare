@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - DiabetesCare+</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">+</div>
+            <span>DiabetesCare+</span>
+        </div>
+
+        <div class="doctor-profile">
+            <div class="doctor-avatar">AK</div>
+            <div>
+                <h3>Dr. Arun Kumar</h3>
+                <p>Endocrinologist</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item active">
+                <span>🏠</span>
+                Dashboard
+            </a>
+
+            <a href="patients.html" class="menu-item">
+                <span>👥</span>
+                My Patients
+            </a>
+
+            <a href="appointments.html" class="menu-item">
+                <span>📅</span>
+                Appointments
+            </a>
+
+            <a href="notes.html" class="menu-item">
+                <span>📝</span>
+                Doctor Notes
+            </a>
+
+            <a href="profile.html" class="menu-item">
+                <span>👨‍⚕️</span>
+                My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="menu-item">
+                <span>⚙️</span>
+                Settings
+            </a>
+
+            <a href="#" class="menu-item logout" onclick="logout()">
+                <span>🚪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div>
+                <h1>Good Morning, Dr. Arun 👋</h1>
+                <p>Here's what's happening with your patients today.</p>
+            </div>
+
+            <div class="header-right">
+
+                <div class="notification">
+                    🔔
+                    <span class="notification-dot"></span>
+                </div>
+
+                <div class="header-date">
+                    Saturday, September 19, 2026
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Overview Cards -->
+        <section class="overview-grid">
+
+            <div class="overview-card">
+
+                <div class="card-icon blue">
+                    👥
+                </div>
+
+                <div>
+                    <p>Total Patients</p>
+                    <h2>128</h2>
+                    <span class="positive">+8 this month</span>
+                </div>
+
+            </div>
+
+
+            <div class="overview-card">
+
+                <div class="card-icon green">
+                    📅
+                </div>
+
+                <div>
+                    <p>Today's Appointments</p>
+                    <h2>8</h2>
+                    <span class="positive">3 completed</span>
+                </div>
+
+            </div>
+
+
+            <div class="overview-card">
+
+                <div class="card-icon orange">
+                    🩸
+                </div>
+
+                <div>
+                    <p>Need Attention</p>
+                    <h2>6</h2>
+                    <span class="warning">Requires review</span>
+                </div>
+
+            </div>
+
+
+            <div class="overview-card">
+
+                <div class="card-icon purple">
+                    📊
+                </div>
+
+                <div>
+                    <p>Health Reports</p>
+                    <h2>24</h2>
+                    <span class="positive">This week</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Main Grid -->
+        <section class="dashboard-grid">
+
+            <!-- Today's Appointments -->
+            <div class="dashboard-card appointments-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Today's Appointments</h2>
+                        <p>Your scheduled consultations</p>
+                    </div>
+
+                    <a href="appointments.html">View All</a>
+
+                </div>
+
+
+                <div class="appointment-list">
+
+                    <div class="appointment">
+
+                        <div class="patient-avatar">PS</div>
+
+                        <div class="appointment-info">
+                            <h3>Priya S</h3>
+                            <p>Diabetes follow-up</p>
+                        </div>
+
+                        <div class="appointment-time">
+                            <strong>10:00 AM</strong>
+                            <span class="status completed">Completed</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="appointment">
+
+                        <div class="patient-avatar">RK</div>
+
+                        <div class="appointment-info">
+                            <h3>Rahul K</h3>
+                            <p>Blood sugar review</p>
+                        </div>
+
+                        <div class="appointment-time">
+                            <strong>11:30 AM</strong>
+                            <span class="status upcoming">Upcoming</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="appointment">
+
+                        <div class="patient-avatar">AM</div>
+
+                        <div class="appointment-info">
+                            <h3>Anjali M</h3>
+                            <p>Medication consultation</p>
+                        </div>
+
+                        <div class="appointment-time">
+                            <strong>02:00 PM</strong>
+                            <span class="status upcoming">Upcoming</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="appointment">
+
+                        <div class="patient-avatar">VK</div>
+
+                        <div class="appointment-info">
+                            <h3>Vikram R</h3>
+                            <p>Health report review</p>
+                        </div>
+
+                        <div class="appointment-time">
+                            <strong>04:00 PM</strong>
+                            <span class="status upcoming">Upcoming</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Patients Need Attention -->
+            <div class="dashboard-card attention-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Patients Needing Attention</h2>
+                        <p>Recent health alerts</p>
+                    </div>
+
+                    <a href="patients.html">View Patients</a>
+
+                </div>
+
+
+                <div class="attention-list">
+
+                    <div class="attention-item">
+
+                        <div class="alert-icon">!</div>
+
+                        <div>
+                            <h3>Priya S</h3>
+                            <p>Blood sugar reading requires review</p>
+                            <span>Today, 8:30 AM</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="attention-item">
+
+                        <div class="alert-icon">!</div>
+
+                        <div>
+                            <h3>Rahul K</h3>
+                            <p>Medication adherence below target</p>
+                            <span>Yesterday</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="attention-item">
+
+                        <div class="alert-icon">!</div>
+
+                        <div>
+                            <h3>Anjali M</h3>
+                            <p>Health score decreased this week</p>
+                            <span>Yesterday</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Patient Overview -->
+        <section class="dashboard-card patient-overview">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Recent Patient Overview</h2>
+                    <p>Latest health information from your patients</p>
+                </div>
+
+                <a href="patients.html">Manage Patients</a>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Patient</th>
+                            <th>Last Sugar Reading</th>
+                            <th>Health Score</th>
+                            <th>Medication</th>
+                            <th>Last Updated</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+                                <div class="table-patient">
+                                    <div class="small-avatar">PS</div>
+                                    <div>
+                                        <strong>Priya S</strong>
+                                        <span>Age 24</span>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <strong>132 mg/dL</strong>
+                                <span class="normal">Within range*</span>
+                            </td>
+
+                            <td>
+                                <div class="score">
+                                    <span>84</span>/100
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="adherence good">92%</span>
+                            </td>
+
+                            <td>Today, 8:30 AM</td>
+
+                            <td>
+                                <button class="view-btn"
+                                    onclick="viewPatient('Priya S')">
+                                    View
+                                </button>
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                <div class="table-patient">
+                                    <div class="small-avatar">RK</div>
+                                    <div>
+                                        <strong>Rahul K</strong>
+                                        <span>Age 31</span>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <strong>168 mg/dL</strong>
+                                <span class="attention-text">Review needed*</span>
+                            </td>
+
+                            <td>
+                                <div class="score">
+                                    <span>71</span>/100
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="adherence warning-adherence">76%</span>
+                            </td>
+
+                            <td>Yesterday, 6:20 PM</td>
+
+                            <td>
+                                <button class="view-btn"
+                                    onclick="viewPatient('Rahul K')">
+                                    View
+                                </button>
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                <div class="table-patient">
+                                    <div class="small-avatar">AM</div>
+                                    <div>
+                                        <strong>Anjali M</strong>
+                                        <span>Age 28</span>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <strong>118 mg/dL</strong>
+                                <span class="normal">Within range*</span>
+                            </td>
+
+                            <td>
+                                <div class="score">
+                                    <span>79</span>/100
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="adherence good">88%</span>
+                            </td>
+
+                            <td>Yesterday, 7:15 PM</td>
+
+                            <td>
+                                <button class="view-btn"
+                                    onclick="viewPatient('Anjali M')">
+                                    View
+                                </button>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Bottom Cards -->
+        <section class="bottom-grid">
+
+            <div class="dashboard-card quick-actions">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Frequently used options</p>
+                    </div>
+
+                </div>
+
+
+                <div class="quick-action-buttons">
+
+                    <a href="patients.html" class="quick-btn">
+                        <span>👥</span>
+                        <div>
+                            <strong>View Patients</strong>
+                            <small>Manage patient records</small>
+                        </div>
+                    </a>
+
+
+                    <a href="appointments.html" class="quick-btn">
+                        <span>📅</span>
+                        <div>
+                            <strong>Appointments</strong>
+                            <small>Manage consultations</small>
+                        </div>
+                    </a>
+
+
+                    <a href="notes.html" class="quick-btn">
+                        <span>📝</span>
+                        <div>
+                            <strong>Add Doctor Note</strong>
+                            <small>Record patient notes</small>
+                        </div>
+                    </a>
+
+
+                    <a href="profile.html" class="quick-btn">
+                        <span>👨‍⚕️</span>
+                        <div>
+                            <strong>My Profile</strong>
+                            <small>Update your information</small>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-card health-summary">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Patient Health Summary</h2>
+                        <p>This week's overview</p>
+                    </div>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <div class="summary-label">
+                        <span>Stable Patients</span>
+                        <strong>96</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress stable"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <div class="summary-label">
+                        <span>Need Monitoring</span>
+                        <strong>26</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress monitoring"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <div class="summary-label">
+                        <span>Needs Review</span>
+                        <strong>6</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress review"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Disclaimer -->
+        <div class="prototype-note">
+            <strong>Prototype Notice:</strong>
+            The patient information and health values displayed on this dashboard
+            are sample data for demonstration purposes. Health ranges and alerts
+            should be reviewed according to clinical guidelines.
+        </div>
+
+    </main>
+
+
+    <script>
+
+        function viewPatient(patientName) {
+            alert("Opening health record for " + patientName);
+        }
+
+        function logout() {
+
+    const confirmLogout =
+        confirm("Are you sure you want to logout?");
+
+    if (confirmLogout) {
+
+        localStorage.removeItem("userId");
+        localStorage.removeItem("fullName");
+        localStorage.removeItem("email");
+        localStorage.removeItem("role");
+
+        window.location.href = "../login.html";
+    }
+}
+
+    </script>
+    <script src="../auth.js"></script>
+
+<script>
+    checkRole("doctor");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,311 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users - DiabetesCare+</title>
+    <link rel="stylesheet" href="users.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-box">+</div>
+            <span>DiabetesCare<span class="plus">+</span></span>
+        </div>
+
+        <div class="admin-profile">
+            <div class="admin-avatar">AD</div>
+            <div>
+                <h3>Admin</h3>
+                <p>System Administrator</p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="dashboard.html" class="menu-item"><span>📊</span> Dashboard</a>
+            <a href="users.html" class="menu-item active"><span>👥</span> Users</a>
+            <a href="doctors.html" class="menu-item"><span>👨‍⚕️</span> Doctors</a>
+            <a href="patients.html" class="menu-item"><span>🧑‍⚕️</span> Patients</a>
+            <a href="appointments.html" class="menu-item"><span>📅</span> Appointments</a>
+            <a href="reports.html" class="menu-item"><span>📈</span> Reports</a>
+            <a href="settings.html" class="menu-item"><span>⚙️</span> Settings</a>
+        </nav>
+
+        <a href="#" class="logout" onclick="logout(); return false;">
+            <span>🚪</span> Logout
+        </a>
+    </aside>
+
+    <main class="main">
+        <header class="top-header">
+            <div>
+                <h1>User Management</h1>
+                <p>Manage patients, doctors and system users</p>
+            </div>
+            <button class="add-user-btn" onclick="addUser()">+ Add User</button>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">👥</div>
+                <div><p>Total Users</p><h2 id="totalUsers">0</h2><span>Registered accounts</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div><p>Active Users</p><h2 id="activeUsers">0</h2><span>Registered accounts</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">👨‍⚕️</div>
+                <div><p>Doctors</p><h2 id="totalDoctors">0</h2><span>Registered doctors</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">🧑‍⚕️</div>
+                <div><p>Patients</p><h2 id="totalPatients">0</h2><span>Registered patients</span></div>
+            </div>
+        </section>
+
+        <section class="filter-card">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput"
+                       placeholder="Search by name or email..."
+                       oninput="filterUsers()">
+            </div>
+
+            <select id="roleFilter" onchange="filterUsers()">
+                <option value="all">All Roles</option>
+                <option value="patient">Patient</option>
+                <option value="doctor">Doctor</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <select id="statusFilter" onchange="filterUsers()">
+                <option value="all">All Status</option>
+                <option value="Active">Active</option>
+            </select>
+
+            <button class="reset-btn" onclick="resetFilters()">Reset</button>
+        </section>
+
+        <section class="table-card">
+            <div class="table-header">
+                <div>
+                    <h2>All Users</h2>
+                    <p>Registered users loaded from the database</p>
+                </div>
+                <span class="user-count" id="userCount">Loading...</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Email</th>
+                            <th>User ID</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTable">
+                        <tr><td colspan="6">Loading registered users...</td></tr>
+                    </tbody>
+                </table>
+                <div id="noUsers" class="no-users" style="display:none">
+                    No users found.
+                </div>
+            </div>
+        </section>
+
+        <div class="prototype">
+            <strong>Note</strong>
+            <p>User names, email addresses, roles and IDs are loaded from the backend database. Account status editing and user deletion require separate backend functionality.</p>
+        </div>
+    </main>
+</div>
+
+<script>
+const API_URL = "http://localhost:8080/api/auth/users";
+let users = [];
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function getRole(user) {
+    return String(user.role || "").toLowerCase();
+}
+
+function getInitials(name) {
+    return String(name || "U")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part.charAt(0))
+        .join("")
+        .toUpperCase();
+}
+
+async function loadUsers() {
+    const table = document.getElementById("userTable");
+    table.innerHTML = '<tr><td colspan="6">Loading registered users...</td></tr>';
+
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Server returned HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("The backend response is not a user list.");
+        }
+
+        users = data;
+        updateStatistics();
+        filterUsers();
+
+    } catch (error) {
+        console.error("Unable to load users:", error);
+        table.innerHTML =
+            '<tr><td colspan="6">Unable to load users. Check that Spring Boot is running and /api/auth/users returns JSON.</td></tr>';
+        document.getElementById("userCount").textContent = "Load failed";
+    }
+}
+
+function updateStatistics() {
+    document.getElementById("totalUsers").textContent = users.length;
+    document.getElementById("activeUsers").textContent = users.length;
+    document.getElementById("totalDoctors").textContent =
+        users.filter(user => getRole(user) === "doctor").length;
+    document.getElementById("totalPatients").textContent =
+        users.filter(user => getRole(user) === "patient").length;
+}
+
+function filterUsers() {
+    const search = document.getElementById("searchInput").value.toLowerCase().trim();
+    const role = document.getElementById("roleFilter").value;
+    const status = document.getElementById("statusFilter").value;
+
+    const filtered = users.filter(user => {
+        const name = String(user.fullName || "").toLowerCase();
+        const email = String(user.email || "").toLowerCase();
+        const userRole = getRole(user);
+
+        return (name.includes(search) || email.includes(search)) &&
+               (role === "all" || userRole === role) &&
+               (status === "all" || status === "Active");
+    });
+
+    const table = document.getElementById("userTable");
+
+    document.getElementById("userCount").textContent =
+        filtered.length + (filtered.length === 1 ? " user" : " users");
+
+    document.getElementById("noUsers").style.display =
+        filtered.length === 0 ? "block" : "none";
+
+    if (filtered.length === 0) {
+        table.innerHTML = "";
+        return;
+    }
+
+    table.innerHTML = filtered.map(user => {
+        const name = escapeHTML(user.fullName || "Unnamed User");
+        const email = escapeHTML(user.email || "No email");
+        const role = getRole(user);
+        const roleLabel = role.charAt(0).toUpperCase() + role.slice(1);
+        const id = escapeHTML(user.id);
+        const initials = escapeHTML(getInitials(user.fullName));
+
+        return `
+            <tr>
+                <td>
+                    <div class="user-info">
+                        <div class="avatar">${initials}</div>
+                        <div><strong>${name}</strong><small>ID: ${id}</small></div>
+                    </div>
+                </td>
+                <td><span class="role">${escapeHTML(roleLabel)}</span></td>
+                <td>${email}</td>
+                <td>${id}</td>
+                <td><span class="status active">Registered</span></td>
+                <td>
+                    <div class="actions">
+                        <button type="button" title="View"
+                            onclick="viewUser(${JSON.stringify(String(user.id))})">👁</button>
+                    </div>
+                </td>
+            </tr>`;
+    }).join("");
+}
+
+function resetFilters() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("roleFilter").value = "all";
+    document.getElementById("statusFilter").value = "all";
+    filterUsers();
+}
+
+function viewUser(id) {
+    const user = users.find(item => String(item.id) === String(id));
+    if (!user) return;
+
+    alert(
+        "User Details\n\n" +
+        "Name: " + (user.fullName || "N/A") + "\n" +
+        "Email: " + (user.email || "N/A") + "\n" +
+        "Role: " + (user.role || "N/A") + "\n" +
+        "User ID: " + user.id
+    );
+}
+
+function addUser() {
+    alert("Users can register through the DiabetesCare+ Sign Up page.");
+}
+
+function logout() {
+    if (!confirm("Are you sure you want to logout?")) return;
+
+    localStorage.removeItem("userId");
+    localStorage.removeItem("fullName");
+    localStorage.removeItem("email");
+    localStorage.removeItem("role");
+    window.location.href = "../login.html";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const role = (localStorage.getItem("role") || "").toLowerCase();
+
+    if (role && role !== "admin") {
+        alert("You are not authorized to access this page.");
+        window.location.href =
+            role === "patient" ? "../patient/dashboard.html" :
+            role === "doctor" ? "../doctor/dashboard.html" : "../login.html";
+        return;
+    }
+
+    loadUsers();
+});
+</script>
+
+<script src="../auth.js"></script>
+<script>
+    checkRole("admin");
+</script>
+
+</body>
+</html>
+```

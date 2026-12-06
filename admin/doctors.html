@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors - DiabetesCare+</title>
+    <link rel="stylesheet" href="doctors.css">
+</head>
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-box">+</div>
+            <span>DiabetesCare<span class="plus">+</span></span>
+        </div>
+
+        <div class="admin-profile">
+            <div class="admin-avatar">AD</div>
+            <div>
+                <h3>Admin</h3>
+                <p>System Administrator</p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="dashboard.html" class="menu-item"><span>📊</span> Dashboard</a>
+            <a href="users.html" class="menu-item"><span>👥</span> Users</a>
+            <a href="doctors.html" class="menu-item active"><span>👨‍⚕️</span> Doctors</a>
+            <a href="patients.html" class="menu-item"><span>🧑‍⚕️</span> Patients</a>
+            <a href="appointments.html" class="menu-item"><span>📅</span> Appointments</a>
+            <a href="reports.html" class="menu-item"><span>📈</span> Reports</a>
+            <a href="settings.html" class="menu-item"><span>⚙️</span> Settings</a>
+        </nav>
+
+        <a href="../login.html" class="logout" onclick="localStorage.removeItem('userId'); localStorage.removeItem('role');">
+            <span>🚪</span> Logout
+        </a>
+    </aside>
+
+    <main class="main">
+        <header class="top-header">
+            <div>
+                <h1>Doctors Management</h1>
+                <p>Manage doctors, approvals and professional information</p>
+            </div>
+            <button class="add-doctor-btn" onclick="addDoctor()">+ Add Doctor</button>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">👨‍⚕️</div>
+                <div><p>Total Doctors</p><h2 id="totalDoctors">0</h2><span>Registered doctors</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div><p>Active Doctors</p><h2 id="activeDoctors">—</h2><span>Status not stored in database</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">⏳</div>
+                <div><p>Pending Approval</p><h2 id="pendingDoctors">—</h2><span>Approval not stored in database</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red">🚫</div>
+                <div><p>Suspended</p><h2 id="suspendedDoctors">—</h2><span>Status not stored in database</span></div>
+            </div>
+        </section>
+
+        <section class="filter-card">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput"
+                       placeholder="Search doctor by name or email..."
+                       oninput="filterDoctors()">
+            </div>
+
+            <select id="specializationFilter" onchange="filterDoctors()">
+                <option value="all">All Specializations</option>
+            </select>
+
+            <select id="statusFilter" onchange="filterDoctors()">
+                <option value="all">All Status</option>
+                <option value="Active">Active</option>
+                <option value="Pending">Pending</option>
+                <option value="Suspended">Suspended</option>
+            </select>
+
+            <button class="reset-btn" onclick="resetFilters()">Reset</button>
+        </section>
+
+        <section class="table-card">
+            <div class="table-header">
+                <div>
+                    <h2>All Doctors</h2>
+                    <p>Registered doctor accounts from the database</p>
+                </div>
+                <span class="doctor-count" id="doctorCount">Loading...</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Specialization</th>
+                        <th>Experience</th>
+                        <th>Patients</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="doctorTable">
+                    <tr><td colspan="6">Loading doctors from database...</td></tr>
+                    </tbody>
+                </table>
+                <div id="noDoctors" class="no-doctors" style="display:none">
+                    No doctors found.
+                </div>
+            </div>
+        </section>
+
+        <div class="prototype">
+            <strong>Database Connection</strong>
+            <p>
+                Doctor accounts are loaded from the backend. Specialization,
+                experience, patient count, approval and suspension status are
+                not available in the current User entity. Those features require
+                additional backend fields and APIs.
+            </p>
+        </div>
+    </main>
+</div>
+
+<script>
+const API_URL = "http://localhost:8080/api/auth/users";
+
+let doctors = [];
+
+async function loadDoctors() {
+    const table = document.getElementById("doctorTable");
+
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Server returned HTTP " + response.status);
+        }
+
+        const users = await response.json();
+
+        if (!Array.isArray(users)) {
+            throw new Error("The users API did not return a list.");
+        }
+
+        doctors = users.filter(user =>
+            String(user.role || "").trim().toLowerCase() === "doctor"
+        );
+
+        document.getElementById("totalDoctors").textContent = doctors.length;
+
+        renderDoctors();
+    } catch (error) {
+        console.error("Could not load doctors:", error);
+        table.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    Unable to load doctors. Check that Spring Boot is running
+                    and ${API_URL} is working.
+                    <br><br>
+                    Error: ${escapeHtml(error.message)}
+                </td>
+            </tr>`;
+        document.getElementById("doctorCount").textContent = "Unavailable";
+        document.getElementById("noDoctors").style.display = "none";
+    }
+}
+
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function getInitials(name) {
+    return String(name || "Doctor")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(part => part.charAt(0).toUpperCase())
+        .join("");
+}
+
+function renderDoctors() {
+    const table = document.getElementById("doctorTable");
+    table.innerHTML = "";
+
+    if (doctors.length === 0) {
+        table.innerHTML = `
+            <tr><td colspan="6">No doctor accounts are registered yet.</td></tr>`;
+    } else {
+        doctors.forEach(doctor => {
+            const name = doctor.fullName || "Unnamed Doctor";
+            const email = doctor.email || "No email";
+            const id = doctor.id ?? "—";
+
+            const row = document.createElement("tr");
+            row.dataset.name = name;
+            row.dataset.email = email;
+            row.dataset.id = id;
+            row.dataset.specialization = "Not provided";
+            row.dataset.status = "Unknown";
+
+            row.innerHTML = `
+                <td>
+                    <div class="doctor-info">
+                        <div class="avatar">${escapeHtml(getInitials(name))}</div>
+                        <div>
+                            <strong>${escapeHtml(name)}</strong>
+                            <small>${escapeHtml(email)}</small>
+                            <small>ID: ${escapeHtml(id)}</small>
+                        </div>
+                    </div>
+                </td>
+                <td><span class="specialization">Not provided</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td><span class="status">Not configured</span></td>
+                <td>
+                    <div class="actions">
+                        <button type="button" title="View"
+                            onclick="viewDoctor('${escapeJs(name)}','${escapeJs(email)}','${escapeJs(id)}')">👁</button>
+                    </div>
+                </td>`;
+
+            table.appendChild(row);
+        });
+    }
+
+    filterDoctors();
+}
+
+function escapeJs(value) {
+    return String(value ?? "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/[\r\n]/g, " ");
+}
+
+function filterDoctors() {
+    const search = document.getElementById("searchInput").value.trim().toLowerCase();
+    const specialization = document.getElementById("specializationFilter").value;
+    const status = document.getElementById("statusFilter").value;
+
+    let count = 0;
+
+    document.querySelectorAll("#doctorTable tr").forEach(row => {
+        if (!row.dataset.email) return;
+
+        const matchesSearch =
+            row.dataset.name.toLowerCase().includes(search) ||
+            row.dataset.email.toLowerCase().includes(search) ||
+            row.dataset.id.toLowerCase().includes(search);
+
+        const matchesSpecialization =
+            specialization === "all" ||
+            row.dataset.specialization === specialization;
+
+        const matchesStatus =
+            status === "all" ||
+            row.dataset.status === status;
+
+        const visible = matchesSearch && matchesSpecialization && matchesStatus;
+        row.style.display = visible ? "" : "none";
+
+        if (visible) count++;
+    });
+
+    document.getElementById("doctorCount").textContent =
+        count + (count === 1 ? " doctor" : " doctors");
+
+    document.getElementById("noDoctors").style.display =
+        count === 0 ? "block" : "none";
+}
+
+function resetFilters() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("specializationFilter").value = "all";
+    document.getElementById("statusFilter").value = "all";
+    filterDoctors();
+}
+
+function viewDoctor(name, email, id) {
+    alert(
+        "Doctor Details\n\n" +
+        "ID: " + id + "\n" +
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n\n" +
+        "Specialization and professional details are not stored yet."
+    );
+}
+
+function addDoctor() {
+    alert(
+        "To add a doctor, use the existing registration page and select the Doctor role."
+    );
+}
+
+loadDoctors();
+</script>
+
+</body>
+</html>

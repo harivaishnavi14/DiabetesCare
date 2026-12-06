@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Dashboard | DiabetesCare+</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+
+    <!-- LOGO -->
+
+    <div class="sidebar-logo">
+
+        <div class="logo-icon">
+            +
+        </div>
+
+        <div class="logo-text">
+            DiabetesCare<span>+</span>
+        </div>
+
+    </div>
+
+
+
+    <!-- PATIENT PROFILE -->
+
+    <div class="patient-profile">
+
+        <div class="profile-photo">
+            P
+        </div>
+
+        <div>
+
+            <h4>
+                Priya S
+            </h4>
+
+            <p>
+                Patient
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="sidebar-nav">
+
+
+        <a href="dashboard.html"
+           class="nav-item active">
+
+            <span>▦</span>
+
+            Dashboard
+
+        </a>
+
+
+        <a href="glucose.html"
+           class="nav-item">
+
+            <span>◉</span>
+
+            Blood Sugar
+
+        </a>
+
+
+        <a href="medicines.html"
+           class="nav-item">
+
+            <span>💊</span>
+
+            Medicines
+
+        </a>
+
+
+        <a href="diet.html"
+           class="nav-item">
+
+            <span>🥗</span>
+
+            Diet & Nutrition
+
+        </a>
+
+
+        <a href="exercise.html"
+           class="nav-item">
+
+            <span>🏃</span>
+
+            Exercise
+
+        </a>
+
+
+        <a href="sleep.html"
+           class="nav-item">
+
+            <span>◷</span>
+
+            Sleep & Water
+
+        </a>
+
+
+        <a href="health-score.html"
+           class="nav-item">
+
+            <span>♥</span>
+
+            Health Score
+
+        </a>
+
+
+        <a href="reports.html"
+           class="nav-item">
+
+            <span>▤</span>
+
+            Reports
+
+        </a>
+
+
+        <a href="doctor.html"
+           class="nav-item">
+
+            <span>🩺</span>
+
+            My Doctor
+
+        </a>
+
+
+        <a href="settings.html"
+           class="nav-item">
+
+            <span>⚙</span>
+
+            Settings
+
+        </a>
+
+
+    </nav>
+
+
+
+    <!-- LOGOUT -->
+
+<a href="#"
+   class="logout"
+   onclick="logout()">
+
+    <span>↪</span>
+
+    Logout
+
+</a>
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="main-content">
+
+
+    <!-- =================================================
+         TOP HEADER
+    ================================================== -->
+
+    <header class="dashboard-header">
+
+
+        <div>
+
+            <p class="date">
+                Saturday, September 19, 2026
+            </p>
+
+            <h1>
+                Good Morning, Priya! 👋
+            </h1>
+
+            <p class="welcome-text">
+                Here's your health overview for today.
+            </p>
+
+        </div>
+
+
+        <div class="header-right">
+
+
+            <!-- NOTIFICATION -->
+
+            <button class="notification">
+                🔔
+                <span></span>
+            </button>
+
+
+            <!-- PROFILE -->
+
+            <div class="header-profile">
+
+                <div class="small-avatar">
+                    P
+                </div>
+
+                <div>
+
+                    <strong>
+                        Priya S
+                    </strong>
+
+                    <small>
+                        Patient
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================================
+         STAT CARDS
+    ================================================== -->
+
+    <section class="stats">
+
+
+        <!-- HEALTH SCORE -->
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span>
+                    Health Score
+                </span>
+
+                <div class="stat-icon green">
+                    ♥
+                </div>
+
+            </div>
+
+            <h2>
+                82
+                <small>/100</small>
+            </h2>
+
+            <p class="positive">
+                ↑ 4 points this week
+            </p>
+
+        </div>
+
+
+
+        <!-- BLOOD SUGAR -->
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span>
+                    Blood Sugar
+                </span>
+
+                <div class="stat-icon blue">
+                    🩸
+                </div>
+
+            </div>
+
+            <h2>
+                118
+                <small>mg/dL</small>
+            </h2>
+
+            <p class="positive">
+                Within target range
+            </p>
+
+        </div>
+
+
+
+        <!-- MEDICINES -->
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span>
+                    Medicines
+                </span>
+
+                <div class="stat-icon purple">
+                    💊
+                </div>
+
+            </div>
+
+            <h2>
+                2/2
+            </h2>
+
+            <p class="positive">
+                Today's doses completed
+            </p>
+
+        </div>
+
+
+
+        <!-- STEPS -->
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <span>
+                    Activity
+                </span>
+
+                <div class="stat-icon orange">
+                    👟
+                </div>
+
+            </div>
+
+            <h2>
+                6,240
+            </h2>
+
+            <p class="positive">
+                steps today
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         FIRST ROW
+    ================================================== -->
+
+    <section class="dashboard-grid">
+
+
+        <!-- =================================================
+             BLOOD SUGAR CHART
+        ================================================== -->
+
+        <div class="card blood-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Blood Sugar Trend
+                    </h2>
+
+                    <p>
+                        Last 7 days
+                    </p>
+
+                </div>
+
+
+                <a href="glucose.html"
+                   class="add-button">
+
+                    + Add Reading
+
+                </a>
+
+            </div>
+
+
+
+            <!-- CHART -->
+
+            <div class="chart-area">
+
+
+                <!-- Y AXIS -->
+
+                <div class="y-axis">
+
+                    <span>200</span>
+
+                    <span>150</span>
+
+                    <span>100</span>
+
+                    <span>50</span>
+
+                    <span>0</span>
+
+                </div>
+
+
+
+                <!-- CHART -->
+
+                <div class="chart">
+
+
+                    <div class="horizontal-line line1"></div>
+
+                    <div class="horizontal-line line2"></div>
+
+                    <div class="horizontal-line line3"></div>
+
+                    <div class="horizontal-line line4"></div>
+
+                    <div class="horizontal-line line5"></div>
+
+
+                    <!-- BARS -->
+
+                    <div class="bars">
+
+
+                        <div class="bar-container">
+
+                            <div class="bar"
+                                 style="height: 62%;">
+                            </div>
+
+                            <span>
+                                8 Sep
+                            </span>
+
+                        </div>
+
+
+                        <div class="bar-container">
+
+                            <div class="bar"
+                                 style="height: 52%;">
+                            </div>
+
+                            <span>
+                                9 Sep
+                            </span>
+
+                        </div>
+
+
+                        <div class="bar-container">
+
+                            <div class="bar"
+                                 style="height: 67%;">
+                            </div>
+
+                            <span>
+                                10 Sep
+                            </span>
+
+                        </div>
+
+
+                        <div class="bar-container">
+
+                            <div class="bar"
+                                 style="height: 58%;">
+                            </div>
+
+                            <span>
+                                11 Sep
+                            </span>
+
+                        </div>
+
+
+                        <div class="bar-container">
+
+                            <div class="bar"
+                                 style="height: 70%;">
+                            </div>
+
+                            <span>
+                                12 Sep
+                            </span>
+
+                        </div>
+
+
+                        <div class="bar-container">
+
+                            <div class="bar"
+                                 style="height: 55%;">
+                            </div>
+
+                            <span>
+                                13 Sep
+                            </span>
+
+                        </div>
+
+
+                        <div class="bar-container today-bar">
+
+                            <div class="bar"
+                                 style="height: 60%;">
+                            </div>
+
+                            <span>
+                                14 Sep
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             TODAY'S MEDICINES
+        ================================================== -->
+
+        <div class="card medicine-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Today's Medicines
+                    </h2>
+
+                    <p>
+                        2 of 2 completed
+                    </p>
+
+                </div>
+
+
+                <span class="completed">
+                    ✓ 2/2
+                </span>
+
+            </div>
+
+
+
+            <!-- MEDICINE -->
+
+            <div class="medicine-item">
+
+                <div class="medicine-check">
+                    ✓
+                </div>
+
+                <div class="medicine-info">
+
+                    <strong>
+                        Metformin 500 mg
+                    </strong>
+
+                    <span>
+                        Taken at 8:00 AM
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MEDICINE -->
+
+            <div class="medicine-item">
+
+                <div class="medicine-check">
+                    ✓
+                </div>
+
+                <div class="medicine-info">
+
+                    <strong>
+                        Glimepiride 1 mg
+                    </strong>
+
+                    <span>
+                        Taken at 8:00 PM
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <a href="medicines.html"
+               class="view-link">
+
+                Manage medicines →
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         SECOND ROW
+    ================================================== -->
+
+    <section class="dashboard-grid second-row">
+
+
+        <!-- =================================================
+             LIFESTYLE
+        ================================================== -->
+
+        <div class="card lifestyle-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Daily Lifestyle
+                    </h2>
+
+                    <p>
+                        Today's progress
+                    </p>
+
+                </div>
+
+                <span>
+                    Today
+                </span>
+
+            </div>
+
+
+
+            <div class="lifestyle-grid">
+
+
+                <div class="lifestyle-item">
+
+                    <div class="lifestyle-icon">
+                        😴
+                    </div>
+
+                    <strong>
+                        7.5h
+                    </strong>
+
+                    <span>
+                        Sleep
+                    </span>
+
+                </div>
+
+
+
+                <div class="lifestyle-item">
+
+                    <div class="lifestyle-icon">
+                        💧
+                    </div>
+
+                    <strong>
+                        2.1L
+                    </strong>
+
+                    <span>
+                        Water
+                    </span>
+
+                </div>
+
+
+
+                <div class="lifestyle-item">
+
+                    <div class="lifestyle-icon">
+                        👟
+                    </div>
+
+                    <strong>
+                        6.2k
+                    </strong>
+
+                    <span>
+                        Steps
+                    </span>
+
+                </div>
+
+
+
+                <div class="lifestyle-item">
+
+                    <div class="lifestyle-icon">
+                        😊
+                    </div>
+
+                    <strong>
+                        Good
+                    </strong>
+
+                    <span>
+                        Stress
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-container">
+
+                <div class="progress-bar">
+
+                    <div class="progress"
+                         style="width: 76%;">
+                    </div>
+
+                </div>
+
+                <span>
+                    76%
+                </span>
+
+            </div>
+
+
+            <p class="progress-text">
+                76% of today's lifestyle goals completed
+            </p>
+
+        </div>
+
+
+
+        <!-- =================================================
+             HEALTH INSIGHT
+        ================================================== -->
+
+        <div class="card insight-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Health Insight
+                    </h2>
+
+                    <p>
+                        Based on today's data
+                    </p>
+
+                </div>
+
+
+                <span class="rule-badge">
+                    Rule-Based
+                </span>
+
+            </div>
+
+
+
+            <!-- INSIGHT -->
+
+            <div class="insight success">
+
+                <span>
+                    ✓
+                </span>
+
+                <p>
+                    Your glucose readings are mostly
+                    within your target range.
+                </p>
+
+            </div>
+
+
+
+            <!-- WARNING -->
+
+            <div class="insight warning">
+
+                <span>
+                    !
+                </span>
+
+                <p>
+                    Consider increasing your water
+                    intake to meet today's goal.
+                </p>
+
+            </div>
+
+
+
+            <a href="reports.html"
+               class="report-button">
+
+                View Health Report →
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         HEALTH TIP
+    ================================================== -->
+
+    <section class="health-tip">
+
+        <div class="tip-icon">
+            💡
+        </div>
+
+        <div>
+
+            <h3>
+                Today's Health Tip
+            </h3>
+
+            <p>
+                Regular physical activity can help improve
+                blood sugar management. Try to stay active
+                throughout the day.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================== -->
+
+    <footer>
+
+        <p>
+            DiabetesCare+ • Patient Dashboard
+        </p>
+
+    </footer>
+
+
+</main>
+<script src="../auth.js"></script>
+
+<script>
+    checkRole("patient");
+</script>
+
+</body>
+
+</html>

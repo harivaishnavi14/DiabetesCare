@@ -1,0 +1,21 @@
+
+# Java compiled files
+DiabetesCareBackend/target/
+*.class
+
+# IDE files
+.metadata/
+.settings/
+.project
+.classpath
+.idea/
+.vscode/
+
+# Environment and secret files
+.env
+.env.*
+application-local.properties
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Doctor - DiabetesCare+</title>
+
+    <link rel="stylesheet" href="doctor.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>🩺</span>
+            DiabetesCare+
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">🏠 Dashboard</a>
+
+            <a href="glucose.html">🩸 Blood Sugar</a>
+
+            <a href="medicines.html">💊 Medicines</a>
+
+            <a href="diet.html">🥗 Diet & Nutrition</a>
+
+            <a href="exercise.html">🏃 Exercise</a>
+
+            <a href="sleep.html">😴 Sleep & Water</a>
+
+            <a href="health-score.html">❤️ Health Score</a>
+
+            <a href="reports.html">📊 Reports</a>
+
+            <a href="doctor.html" class="active">
+                👨‍⚕️ My Doctor
+            </a>
+
+            <a href="settings.html">⚙️ Settings</a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="profile-mini">
+
+                <div class="profile-icon">
+                    PS
+                </div>
+
+                <div>
+                    <strong>Priya S</strong>
+                    <small>Patient</small>
+                </div>
+
+            </div>
+
+
+            <button class="logout-btn">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>
+                    My Doctor
+                </h1>
+
+                <p>
+                    Manage your doctor information and appointments
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <span class="date">
+                    Saturday, September 19, 2026
+                </span>
+
+
+                <div class="notification">
+
+                    🔔
+
+                    <span class="notification-dot"></span>
+
+                </div>
+
+
+                <div class="user-profile">
+
+                    <div class="profile-icon">
+                        PS
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Priya S
+                        </strong>
+
+                        <small>
+                            Patient
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- DOCTOR PROFILE -->
+
+        <section class="doctor-profile-card">
+
+
+            <div class="doctor-avatar">
+                👨‍⚕️
+            </div>
+
+
+            <div class="doctor-info">
+
+                <span class="doctor-label">
+                    YOUR PRIMARY DOCTOR
+                </span>
+
+                <h2>
+                    Dr. Arun Kumar
+                </h2>
+
+                <p class="specialization">
+                    Endocrinologist
+                </p>
+
+                <p class="experience">
+                    🏥 Apollo Diabetes Care • 12+ years experience
+                </p>
+
+
+                <div class="doctor-tags">
+
+                    <span>
+                        Diabetes Care
+                    </span>
+
+                    <span>
+                        Endocrinology
+                    </span>
+
+                    <span>
+                        Lifestyle Management
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="doctor-status">
+
+                <span class="status-dot"></span>
+
+                Available
+
+            </div>
+
+        </section>
+
+
+
+        <!-- QUICK ACTIONS -->
+
+        <section class="quick-actions">
+
+
+            <button
+                class="action-card"
+                onclick="callDoctor()">
+
+                <div class="action-icon">
+                    📞
+                </div>
+
+                <div>
+
+                    <h3>
+                        Contact Doctor
+                    </h3>
+
+                    <p>
+                        Contact your doctor
+                    </p>
+
+                </div>
+
+            </button>
+
+
+
+            <button
+                class="action-card"
+                onclick="requestAppointment()">
+
+                <div class="action-icon">
+                    📅
+                </div>
+
+                <div>
+
+                    <h3>
+                        Request Appointment
+                    </h3>
+
+                    <p>
+                        Schedule a consultation
+                    </p>
+
+                </div>
+
+            </button>
+
+
+
+            <button
+                class="action-card"
+                onclick="messageDoctor()">
+
+                <div class="action-icon">
+                    💬
+                </div>
+
+                <div>
+
+                    <h3>
+                        Message Doctor
+                    </h3>
+
+                    <p>
+                        Send a message
+                    </p>
+
+                </div>
+
+            </button>
+
+        </section>
+
+
+
+        <!-- TWO COLUMN -->
+
+        <section class="two-column">
+
+
+            <!-- NEXT APPOINTMENT -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Next Appointment
+                        </h2>
+
+                        <p>
+                            Your upcoming consultation
+                        </p>
+
+                    </div>
+
+                    <span class="card-icon">
+                        📅
+                    </span>
+
+                </div>
+
+
+                <div class="appointment-box">
+
+                    <div class="appointment-date">
+
+                        <strong>
+                            25
+                        </strong>
+
+                        <span>
+                            SEP
+                        </span>
+
+                    </div>
+
+
+                    <div class="appointment-details">
+
+                        <h3>
+                            Diabetes Follow-up
+                        </h3>
+
+                        <p>
+                            👨‍⚕️ Dr. Arun Kumar
+                        </p>
+
+                        <p>
+                            🕐 10:30 AM
+                        </p>
+
+                        <p>
+                            📍 Apollo Diabetes Care
+                        </p>
+
+                    </div>
+
+
+                    <span class="appointment-status">
+                        Confirmed
+                    </span>
+
+                </div>
+
+
+                <div class="appointment-actions">
+
+                    <button
+                        onclick="joinAppointment()">
+
+                        Join Consultation
+
+                    </button>
+
+                    <button
+                        class="secondary-btn"
+                        onclick="rescheduleAppointment()">
+
+                        Reschedule
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DOCTOR CONTACT -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Doctor Information
+                        </h2>
+
+                        <p>
+                            Contact details
+                        </p>
+
+                    </div>
+
+                    <span class="card-icon">
+                        ℹ️
+                    </span>
+
+                </div>
+
+
+                <div class="contact-list">
+
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            📞
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Phone
+                            </span>
+
+                            <strong>
+                                +91 98765 43210
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            ✉️
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Email
+                            </span>
+
+                            <strong>
+                                doctor@diabetescare.com
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            🏥
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Hospital
+                            </span>
+
+                            <strong>
+                                Apollo Diabetes Care
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            🕐
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Consultation Hours
+                            </span>
+
+                            <strong>
+                                9:00 AM - 1:00 PM
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- DOCTOR NOTES -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Doctor's Notes
+                    </h2>
+
+                    <p>
+                        Recent notes from your consultation
+                    </p>
+
+                </div>
+
+                <span class="card-icon">
+                    📝
+                </span>
+
+            </div>
+
+
+            <div class="doctor-note">
+
+                <div class="note-date">
+                    Sep 12, 2026
+                </div>
+
+
+                <h3>
+                    Continue regular health tracking
+                </h3>
+
+
+                <p>
+                    Continue recording your blood sugar,
+                    medication, meals and physical activity.
+                    Bring your recent health reports to your
+                    next consultation.
+                </p>
+
+
+                <span class="note-author">
+                    — Dr. Arun Kumar
+                </span>
+
+            </div>
+
+
+            <div class="doctor-note">
+
+                <div class="note-date">
+                    Aug 15, 2026
+                </div>
+
+
+                <h3>
+                    Maintain consistent lifestyle habits
+                </h3>
+
+
+                <p>
+                    Keep your daily health records updated
+                    and discuss any significant changes with
+                    your healthcare professional.
+                </p>
+
+
+                <span class="note-author">
+                    — Dr. Arun Kumar
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CONSULTATION HISTORY -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Consultation History
+                    </h2>
+
+                    <p>
+                        Your previous appointments
+                    </p>
+
+                </div>
+
+                <span class="card-icon">
+                    📋
+                </span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Doctor
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td>
+                                Sep 12, 2026
+                            </td>
+
+                            <td>
+                                Dr. Arun Kumar
+                            </td>
+
+                            <td>
+                                Follow-up
+                            </td>
+
+                            <td>
+
+                                <span class="completed">
+                                    Completed
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="view-btn"
+                                    onclick="viewConsultation()">
+
+                                    View
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+                                Aug 15, 2026
+                            </td>
+
+                            <td>
+                                Dr. Arun Kumar
+                            </td>
+
+                            <td>
+                                Consultation
+                            </td>
+
+                            <td>
+
+                                <span class="completed">
+                                    Completed
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="view-btn"
+                                    onclick="viewConsultation()">
+
+                                    View
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+                                Jul 20, 2026
+                            </td>
+
+                            <td>
+                                Dr. Arun Kumar
+                            </td>
+
+                            <td>
+                                Follow-up
+                            </td>
+
+                            <td>
+
+                                <span class="completed">
+                                    Completed
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="view-btn"
+                                    onclick="viewConsultation()">
+
+                                    View
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- APPOINTMENT REQUEST -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Request an Appointment
+                    </h2>
+
+                    <p>
+                        Send an appointment request to your doctor
+                    </p>
+
+                </div>
+
+                <span class="card-icon">
+                    📅
+                </span>
+
+            </div>
+
+
+            <form id="appointmentForm">
+
+
+                <div class="form-row">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Preferred Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="appointmentDate"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Preferred Time
+                        </label>
+
+                        <input
+                            type="time"
+                            id="appointmentTime"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label>
+                        Reason for Appointment
+                    </label>
+
+                    <select
+                        id="appointmentReason"
+                        required>
+
+                        <option value="">
+                            Select reason
+                        </option>
+
+                        <option>
+                            Regular Follow-up
+                        </option>
+
+                        <option>
+                            Blood Sugar Review
+                        </option>
+
+                        <option>
+                            Medication Discussion
+                        </option>
+
+                        <option>
+                            Diet & Lifestyle Discussion
+                        </option>
+
+                        <option>
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label>
+                        Additional Message
+                    </label>
+
+                    <textarea
+                        id="appointmentMessage"
+                        rows="4"
+                        placeholder="Write any additional information...">
+                    </textarea>
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="submit-btn">
+
+                    📅 Send Appointment Request
+
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- NOTE -->
+
+        <section class="health-note">
+
+            <div class="note-icon">
+                ℹ️
+            </div>
+
+            <div>
+
+                <h3>
+                    Important
+                </h3>
+
+                <p>
+                    Doctor information and appointment details shown
+                    on this prototype are sample data. In the final
+                    system, these details will be securely loaded from
+                    the backend database.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <p class="sample-note">
+            DiabetesCare+ Prototype • Sample data for demonstration
+        </p>
+
+
+    </main>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function callDoctor() {
+
+            alert(
+                "Doctor contact functionality will be connected to the backend later."
+            );
+
+        }
+
+
+        function requestAppointment() {
+
+            document
+                .getElementById("appointmentForm")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+
+        function messageDoctor() {
+
+            alert(
+                "Doctor messaging functionality will be connected to the backend later."
+            );
+
+        }
+
+
+        function joinAppointment() {
+
+            alert(
+                "Online consultation functionality will be connected later."
+            );
+
+        }
+
+
+        function rescheduleAppointment() {
+
+            alert(
+                "Appointment rescheduling will be connected to the backend later."
+            );
+
+        }
+
+
+        function viewConsultation() {
+
+            alert(
+                "Consultation details will be loaded from the backend later."
+            );
+
+        }
+
+
+        document
+            .getElementById("appointmentForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const date =
+                    document.getElementById(
+                        "appointmentDate"
+                    ).value;
+
+                const time =
+                    document.getElementById(
+                        "appointmentTime"
+                    ).value;
+
+                const reason =
+                    document.getElementById(
+                        "appointmentReason"
+                    ).value;
+
+
+                if (
+                    date === "" ||
+                    time === "" ||
+                    reason === ""
+                ) {
+
+                    alert(
+                        "Please fill all required fields."
+                    );
+
+                    return;
+
+                }
+
+
+                alert(
+                    "Appointment request submitted successfully!\n\n" +
+                    "Date: " + date +
+                    "\nTime: " + time +
+                    "\nReason: " + reason
+                );
+
+
+                document
+                    .getElementById("appointmentForm")
+                    .reset();
+
+            });
+
+
+        document
+            .querySelector(".logout-btn")
+            .addEventListener("click", function() {
+
+                alert(
+                    "Logout functionality will be connected to the backend later."
+                );
+
+            });
+
+    </script>
+
+
+</body>
+</html>

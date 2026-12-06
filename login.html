@@ -1,0 +1,250 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | DiabetesCare+</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+    <div class="login-page">
+
+        <!-- LEFT SIDE -->
+        <div class="login-left">
+
+            <div class="login-logo">
+                <div class="logo-icon">+</div>
+                <div class="logo-name">DiabetesCare<span>+</span></div>
+            </div>
+
+            <div class="login-container">
+                <h1>Welcome Back!</h1>
+                <p class="login-subtitle">Login to continue to your account</p>
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm">
+
+                    <label>Login As</label>
+
+                    <div class="role-selection">
+
+                        <label class="role-option">
+                            <input type="radio" name="role" value="patient" checked>
+                            <span class="role-content">
+                                <span class="role-icon">👤</span>
+                                <span>Patient</span>
+                            </span>
+                        </label>
+
+                        <label class="role-option">
+                            <input type="radio" name="role" value="doctor">
+                            <span class="role-content">
+                                <span class="role-icon">👨‍⚕️</span>
+                                <span>Doctor</span>
+                            </span>
+                        </label>
+
+                        <label class="role-option">
+                            <input type="radio" name="role" value="admin">
+                            <span class="role-content">
+                                <span class="role-icon">🛡️</span>
+                                <span>Admin</span>
+                            </span>
+                        </label>
+
+                    </div>
+
+                    <!-- EMAIL -->
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <!-- PASSWORD -->
+                    <label for="password">Password</label>
+
+                    <div class="password-box">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="showPassword"
+                            class="eye-button"
+                        >👁</button>
+                    </div>
+
+                    <!-- LOGIN BUTTON -->
+                    <button type="submit" class="login-button">
+                        Login
+                    </button>
+
+                </form>
+
+                <!-- FORGOT PASSWORD -->
+                <a
+                    href="#"
+                    class="forgot-password"
+                    onclick="forgotPassword(event)"
+                >
+                    Forgot Password?
+                </a>
+
+                <!-- DIVIDER -->
+                <div class="divider">
+                    <span></span>
+                    <p>OR</p>
+                    <span></span>
+                </div>
+
+                <!-- SIGN UP -->
+                <p class="signup-text">
+                    Don't have an account?
+                    <a href="signup.html">Sign Up</a>
+                </p>
+
+                <!-- BACK TO HOME -->
+                <a href="index.html" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="login-right">
+
+            <div class="medical-circle">
+                <div class="medical-icon">
+                    ❤️
+                    <span class="stethoscope">+</span>
+                </div>
+            </div>
+
+            <h2>
+                Your Health
+                <br>
+                <span>Our Priority</span>
+            </h2>
+
+            <p>Track&nbsp; • &nbsp;Monitor&nbsp; • &nbsp;Stay Healthy</p>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const passwordInput = document.getElementById("password");
+        const showPassword = document.getElementById("showPassword");
+
+        // SHOW / HIDE PASSWORD
+        showPassword.addEventListener("click", function () {
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                showPassword.textContent = "🙈";
+            } else {
+                passwordInput.type = "password";
+                showPassword.textContent = "👁";
+            }
+        });
+
+        // LOGIN FORM
+        document.getElementById("loginForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = passwordInput.value;
+
+            const selectedRole = document.querySelector(
+                'input[name="role"]:checked'
+            ).value.toUpperCase();
+
+            if (!email || !password) {
+                alert("Please enter your email and password.");
+                return;
+            }
+
+            try {
+                const response = await fetch("http://localhost:8080/api/auth/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    const message = typeof result === "string"
+                        ? result
+                        : (result.message || result.error || "Invalid email or password.");
+
+                    alert("Login failed: " + message);
+                    return;
+                }
+
+                // HANDLE UPPERCASE OR LOWERCASE ROLES
+                const actualRole = String(result.role || "").toUpperCase();
+
+                if (actualRole !== selectedRole) {
+                    alert(
+                        "You selected " + selectedRole.toLowerCase() +
+                        ", but this account is registered as " +
+                        actualRole.toLowerCase() + "."
+                    );
+                    return;
+                }
+
+                // SAVE USER DETAILS
+                localStorage.setItem("userId", result.id);
+                localStorage.setItem("fullName", result.fullName || "");
+                localStorage.setItem("email", result.email || email);
+                localStorage.setItem("role", actualRole.toLowerCase());
+
+                alert("Login successful!");
+
+                // REDIRECT BASED ON ROLE
+                if (actualRole === "PATIENT") {
+                    window.location.href = "patient/dashboard.html";
+                } else if (actualRole === "DOCTOR") {
+                    window.location.href = "doctor/dashboard.html";
+                } else if (actualRole === "ADMIN") {
+                    window.location.href = "admin/dashboard.html";
+                } else {
+                    localStorage.clear();
+                    alert("Unknown role received from server: " + result.role);
+                }
+
+            } catch (error) {
+                console.error("Login Error:", error);
+
+                alert(
+                    "Cannot connect to the server. " +
+                    "Make sure Spring Boot is running on port 8080."
+                );
+            }
+        });
+
+        // FORGOT PASSWORD
+        function forgotPassword(event) {
+            event.preventDefault();
+            alert("Password recovery will be implemented later.");
+        }
+    </script>
+
+</body>
+</html>
+```

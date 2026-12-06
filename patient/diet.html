@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diet & Nutrition | DiabetesCare+</title>
+
+    <link rel="stylesheet" href="diet.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">+</div>
+
+            <div class="logo-text">
+                DiabetesCare<span>+</span>
+            </div>
+        </div>
+
+        <div class="patient-profile">
+
+            <div class="profile-photo">
+                P
+            </div>
+
+            <div>
+                <h4>Priya S</h4>
+                <p>Patient</p>
+            </div>
+
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="glucose.html" class="nav-item">
+                <span>◉</span>
+                Blood Sugar
+            </a>
+
+            <a href="medicines.html" class="nav-item">
+                <span>💊</span>
+                Medicines
+            </a>
+
+            <a href="diet.html" class="nav-item active">
+                <span>🥗</span>
+                Diet & Nutrition
+            </a>
+
+            <a href="exercise.html" class="nav-item">
+                <span>🏃</span>
+                Exercise
+            </a>
+
+            <a href="sleep.html" class="nav-item">
+                <span>◷</span>
+                Sleep & Water
+            </a>
+
+            <a href="health-score.html" class="nav-item">
+                <span>♥</span>
+                Health Score
+            </a>
+
+            <a href="reports.html" class="nav-item">
+                <span>▤</span>
+                Reports
+            </a>
+
+            <a href="doctor.html" class="nav-item">
+                <span>🩺</span>
+                My Doctor
+            </a>
+
+            <a href="settings.html" class="nav-item">
+                <span>⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+        <a href="../index.html" class="logout">
+            <span>↪</span>
+            Logout
+        </a>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="page-header">
+
+            <div>
+
+                <p class="date">
+                    Saturday, September 19, 2026
+                </p>
+
+                <h1>
+                    Diet & Nutrition
+                </h1>
+
+                <p>
+                    Track your meals and maintain healthy eating habits.
+                </p>
+
+            </div>
+
+            <div class="header-profile">
+
+                <div class="small-avatar">
+                    P
+                </div>
+
+                <div>
+                    <strong>Priya S</strong>
+                    <small>Patient</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= NUTRITION SUMMARY ================= -->
+
+        <section class="summary-cards">
+
+            <div class="summary-card">
+
+                <div class="summary-icon orange">
+                    🔥
+                </div>
+
+                <div>
+
+                    <span>Calories</span>
+
+                    <h2>
+                        1,420
+                        <small>/ 1,800 kcal</small>
+                    </h2>
+
+                    <p>
+                        380 kcal remaining
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon blue">
+                    💧
+                </div>
+
+                <div>
+
+                    <span>Water</span>
+
+                    <h2>
+                        2.1
+                        <small>/ 2.5 L</small>
+                    </h2>
+
+                    <p class="blue-text">
+                        84% completed
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon green">
+                    🥦
+                </div>
+
+                <div>
+
+                    <span>Healthy Meals</span>
+
+                    <h2>
+                        3/3
+                    </h2>
+
+                    <p class="green-text">
+                        Today's goal reached
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon purple">
+                    📊
+                </div>
+
+                <div>
+
+                    <span>Weekly Score</span>
+
+                    <h2>
+                        86%
+                    </h2>
+
+                    <p>
+                        Healthy eating
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MAIN GRID ================= -->
+
+        <section class="diet-grid">
+
+
+            <!-- ================= LOG MEAL ================= -->
+
+            <div class="card log-meal">
+
+                <div class="card-title">
+
+                    <div>
+
+                        <h2>
+                            Log Your Meal
+                        </h2>
+
+                        <p>
+                            Record what you eat today.
+                        </p>
+
+                    </div>
+
+                    <span class="meal-icon">
+                        🍽️
+                    </span>
+
+                </div>
+
+
+                <form id="mealForm">
+
+                    <div class="form-group">
+
+                        <label for="mealType">
+                            Meal Type
+                        </label>
+
+                        <select id="mealType" required>
+
+                            <option value="">
+                                Select meal
+                            </option>
+
+                            <option>
+                                Breakfast
+                            </option>
+
+                            <option>
+                                Lunch
+                            </option>
+
+                            <option>
+                                Dinner
+                            </option>
+
+                            <option>
+                                Snack
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="foodName">
+                            Food / Meal
+                        </label>
+
+                        <input
+                            type="text"
+                            id="foodName"
+                            placeholder="e.g. Vegetable salad"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="calories">
+                                Calories
+                            </label>
+
+                            <div class="unit-input">
+
+                                <input
+                                    type="number"
+                                    id="calories"
+                                    placeholder="350"
+                                    min="0"
+                                    required
+                                >
+
+                                <span>kcal</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="quantity">
+                                Quantity
+                            </label>
+
+                            <input
+                                type="text"
+                                id="quantity"
+                                placeholder="1 bowl"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="mealNotes">
+                            Notes
+                            <span>(Optional)</span>
+                        </label>
+
+                        <textarea
+                            id="mealNotes"
+                            placeholder="Add any notes about your meal..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="save-button"
+                    >
+                        + Add Meal
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- ================= TODAY'S MEALS ================= -->
+
+            <div class="card meals-card" id="mealsCard">
+
+                <div class="card-title">
+
+                    <div>
+
+                        <h2>
+                            Today's Meals
+                        </h2>
+
+                        <p>
+                            Saturday, September 19
+                        </p>
+
+                    </div>
+
+                    <span class="meal-count" id="mealCount">
+            0 Meals
+        </span>
+
+    </div>
+
+
+    <!-- Dynamic meals will appear here -->
+
+    <div id="todayMeals"></div>
+
+
+
+
+                <div class="calorie-progress">
+
+                    <div class="progress-header">
+
+                        <span>
+                            Daily calorie intake
+                        </span>
+
+                        <strong>
+                            1,080 / 1,800 kcal
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div class="progress">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= WATER ================= -->
+
+        <section class="card water-card">
+
+            <div class="card-title">
+
+                <div>
+
+                    <h2>
+                        Water Intake
+                    </h2>
+
+                    <p>
+                        Stay hydrated throughout the day.
+                    </p>
+
+                </div>
+<strong class="water-total" id="waterTotal">
+    0 / 2.5 L
+</strong>
+
+            </div>
+
+
+            <div class="water-content">
+
+                <div class="water-glasses" id="waterGlasses">
+
+                    <div class="glass filled">
+                        💧
+                    </div>
+
+                    <div class="glass filled">
+                        💧
+                    </div>
+
+                    <div class="glass filled">
+                        💧
+                    </div>
+
+                    <div class="glass filled">
+                        💧
+                    </div>
+
+                    <div class="glass filled">
+                        💧
+                    </div>
+
+                    <div class="glass filled">
+                        💧
+                    </div>
+
+                    <div class="glass">
+                        💧
+                    </div>
+
+                    <div class="glass">
+                        💧
+                    </div>
+
+                </div>
+
+
+                <div class="water-action">
+
+                    <p id="waterMessage">
+    You've completed 0% of your daily water goal.
+</p>
+
+                    <button
+                        class="water-button"
+                        onclick="addWater()"
+                    >
+                        + Add 250 ml
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FOOD INSIGHTS ================= -->
+
+        <section class="bottom-grid">
+
+
+            <div class="card">
+
+                <div class="card-title">
+
+                    <div>
+
+                        <h2>
+                            Nutrition Summary
+                        </h2>
+
+                        <p>
+                            Today's nutritional balance
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="nutrition-row">
+
+                    <div>
+
+                        <span>
+                            Carbohydrates
+                        </span>
+
+                        <div class="nutrition-bar">
+                            <div
+                                class="nutrition-progress carbs">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <strong>
+                        58%
+                    </strong>
+
+                </div>
+
+
+                <div class="nutrition-row">
+
+                    <div>
+
+                        <span>
+                            Protein
+                        </span>
+
+                        <div class="nutrition-bar">
+                            <div
+                                class="nutrition-progress protein">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <strong>
+                        72%
+                    </strong>
+
+                </div>
+
+
+                <div class="nutrition-row">
+
+                    <div>
+
+                        <span>
+                            Fiber
+                        </span>
+
+                        <div class="nutrition-bar">
+                            <div
+                                class="nutrition-progress fiber">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <strong>
+                        81%
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= HEALTH TIP ================= -->
+
+            <div class="card nutrition-tip">
+
+                <div class="tip-circle">
+                    🥗
+                </div>
+
+                <h2>
+                    Healthy Eating Tip
+                </h2>
+
+                <p>
+                    Include more vegetables, whole grains,
+                    lean proteins and fiber-rich foods in
+                    your meals.
+                </p>
+
+                <span>
+                    Small changes can support healthier
+                    eating habits.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= NOTE ================= -->
+
+        <section class="health-note">
+
+            <div class="note-icon">
+                💡
+            </div>
+
+            <div>
+
+                <h3>
+                    Nutrition Reminder
+                </h3>
+
+                <p>
+                    Food choices can affect blood glucose
+                    levels. Use your meal records to discuss
+                    patterns with your healthcare professional.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+    const mealForm =
+        document.getElementById("mealForm");
+
+
+    // ================= ADD MEAL =================
+
+    mealForm.addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const userId =
+                localStorage.getItem("userId");
+
+
+            if (!userId) {
+
+                alert("Please login first.");
+
+                window.location.href =
+                    "../login.html";
+
+                return;
+            }
+
+
+            const mealType =
+                document.getElementById("mealType").value;
+
+            const foodName =
+                document.getElementById("foodName").value.trim();
+
+            const calories =
+                document.getElementById("calories").value;
+
+            const quantity =
+                document.getElementById("quantity").value.trim();
+
+            const notes =
+                document.getElementById("mealNotes").value.trim();
+
+
+            if (
+                mealType === "" ||
+                foodName === "" ||
+                calories === ""
+            ) {
+
+                alert("Please fill all required fields.");
+
+                return;
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "http://localhost:8080/api/diet",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                userId:
+                                    Number(userId),
+
+                                mealType:
+                                    mealType,
+
+                                foodName:
+                                    foodName,
+
+                                calories:
+                                    Number(calories),
+
+                                quantity:
+                                    quantity,
+
+                                notes:
+                                    notes
+                            })
+                        }
+                    );
+
+
+                if (response.ok) {
+
+                    alert(
+                        "Meal added successfully! 🎉"
+                    );
+
+                    mealForm.reset();
+
+                    // Reload meals from database
+                    loadMeals();
+
+                } else {
+
+                    const error =
+                        await response.text();
+
+                    alert(
+                        "Failed to add meal: " + error
+                    );
+                }
+
+
+            } catch (error) {
+
+                console.error(
+                    "Diet Error:",
+                    error
+                );
+
+                alert(
+                    "Cannot connect to the server."
+                );
+            }
+
+        }
+    );
+
+
+    // ================= LOAD MEALS =================
+
+    async function loadMeals() {
+
+        const userId =
+            localStorage.getItem("userId");
+
+
+        if (!userId) {
+            return;
+        }
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "http://localhost:8080/api/diet/patient/"
+                    + userId
+                );
+
+
+            if (!response.ok) {
+
+                console.error(
+                    "Failed to load meals."
+                );
+
+                return;
+            }
+
+
+            const meals =
+                await response.json();
+
+
+            displayMeals(meals);
+
+
+        } catch (error) {
+
+            console.error(
+                "Load Meals Error:",
+                error
+            );
+        }
+    }
+
+
+    // ================= DISPLAY MEALS =================
+
+    function displayMeals(meals) {
+
+        const todayMeals =
+            document.getElementById("todayMeals");
+
+        const mealCount =
+            document.getElementById("mealCount");
+
+
+        todayMeals.innerHTML = "";
+
+
+        mealCount.textContent =
+            meals.length + " Meals";
+
+
+        if (meals.length === 0) {
+
+            todayMeals.innerHTML = `
+
+                <div class="meal-item">
+
+                    <div class="meal-details">
+
+                        <strong>
+                            No meals added yet.
+                        </strong>
+
+                        <span>
+                            Add your first meal above.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+
+        meals.forEach(function(meal) {
+
+            todayMeals.innerHTML += `
+
+                <div class="meal-item">
+
+                    <div class="meal-time">
+                        --
+                    </div>
+
+
+                    <div class="meal-image ${meal.mealType.toLowerCase()}">
+                        ${getMealIcon(meal.mealType)}
+                    </div>
+
+
+                    <div class="meal-details">
+
+                        <strong>
+                            ${meal.mealType}
+                        </strong>
+
+                        <span>
+                            ${meal.foodName}
+                        </span>
+
+                        <small>
+                            ${meal.calories} kcal
+                        </small>
+
+                    </div>
+
+
+                    <span class="healthy-tag">
+                        Logged
+                    </span>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+
+    // ================= MEAL ICON =================
+
+    function getMealIcon(mealType) {
+
+        if (mealType === "Breakfast") {
+            return "🍳";
+        }
+
+        if (mealType === "Lunch") {
+            return "🥗";
+        }
+
+        if (mealType === "Dinner") {
+            return "🍽️";
+        }
+
+        if (mealType === "Snack") {
+            return "🍎";
+        }
+
+        return "🍴";
+    }
+
+
+    // ================= WATER =================
+
+async function addWater() {
+
+    const userId =
+        localStorage.getItem("userId");
+
+    if (!userId) {
+
+        alert("Please login first.");
+
+        window.location.href =
+            "../login.html";
+
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                "http://localhost:8080/api/water",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        userId:
+                            Number(userId),
+
+                        amount:
+                            250
+                    })
+                }
+            );
+
+        if (response.ok) {
+
+            alert(
+                "250 ml of water added successfully! 💧"
+            );
+
+            // Reload water total
+            loadWater();
+
+        } else {
+
+            const error =
+                await response.text();
+
+            alert(
+                "Failed to add water: "
+                + error
+            );
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Water Error:",
+            error
+        );
+
+        alert(
+            "Cannot connect to the server."
+        );
+    }
+}
+
+
+// ================= LOAD WATER =================
+
+async function loadWater() {
+
+    const userId = localStorage.getItem("userId");
+
+    if (!userId) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:8080/api/water/patient/" + userId
+        );
+
+        if (!response.ok) {
+            console.error("Failed to load water records.");
+            return;
+        }
+
+        const waterRecords = await response.json();
+
+        console.log("Water Records:", waterRecords);
+
+        let totalWater = 0;
+
+        waterRecords.forEach(function(record) {
+            totalWater += Number(record.amount);
+        });
+
+        console.log("Total Water:", totalWater);
+
+        // Daily goal = 2500 ml
+        const dailyGoal = 2500;
+
+        const percentage = Math.min(
+            Math.round((totalWater / dailyGoal) * 100),
+            100
+        );
+
+        // Convert ml to litres
+        const litres = (totalWater / 1000).toFixed(1);
+
+        // Update total
+        const waterTotal =
+            document.getElementById("waterTotal");
+
+        if (waterTotal) {
+            waterTotal.textContent =
+                litres + " / 2.5 L";
+        }
+
+        // Update percentage message
+        const waterMessage =
+            document.getElementById("waterMessage");
+
+        if (waterMessage) {
+            waterMessage.textContent =
+                "You've completed " +
+                percentage +
+                "% of your daily water goal.";
+        }
+
+        // ================= UPDATE GLASSES =================
+
+        const waterGlasses =
+            document.getElementById("waterGlasses");
+
+        if (waterGlasses) {
+
+            const glasses =
+                waterGlasses.querySelectorAll(".glass");
+
+            // Each glass = 250 ml
+            const filledGlasses =
+                Math.floor(totalWater / 250);
+
+            glasses.forEach(function(glass, index) {
+
+                if (index < filledGlasses) {
+                    glass.classList.add("filled");
+                } else {
+                    glass.classList.remove("filled");
+                }
+
+            });
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Load Water Error:",
+            error
+        );
+    }
+}
+
+
+// ================= LOAD WHEN PAGE OPENS =================
+
+loadMeals();
+loadWater();
+
+</script>
+</body>
+
+</html>

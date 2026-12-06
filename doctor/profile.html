@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - DiabetesCare+</title>
+
+    <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                +
+            </div>
+
+            <span>DiabetesCare+</span>
+
+        </div>
+
+
+        <!-- DOCTOR PROFILE -->
+
+        <div class="doctor-profile">
+
+            <div class="doctor-avatar">
+                AK
+            </div>
+
+            <div>
+                <h3>Dr. Arun Kumar</h3>
+                <p>Endocrinologist</p>
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item">
+                <span>🏠</span>
+                Dashboard
+            </a>
+
+            <a href="patients.html" class="menu-item">
+                <span>👥</span>
+                My Patients
+            </a>
+
+            <a href="appointments.html" class="menu-item">
+                <span>📅</span>
+                Appointments
+            </a>
+
+            <a href="notes.html" class="menu-item">
+                <span>📝</span>
+                Doctor Notes
+            </a>
+
+            <a href="patient-record.html" class="menu-item">
+                <span>📋</span>
+                Patient Records
+            </a>
+
+            <!-- ACTIVE -->
+
+            <a href="profile.html" class="menu-item active">
+                <span>👨‍⚕️</span>
+                My Profile
+            </a>
+
+        </nav>
+
+
+        <!-- BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="menu-item">
+                <span>⚙️</span>
+                Settings
+            </a>
+
+            <a href="#" class="menu-item" onclick="logout()">
+                <span>🚪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>My Profile</h1>
+
+                <p>
+                    Manage your professional information and account settings.
+                </p>
+
+            </div>
+
+
+            <div class="header-doctor">
+
+                <div class="header-avatar">
+                    AK
+                </div>
+
+                <div>
+
+                    <strong>Dr. Arun Kumar</strong>
+
+                    <small>Endocrinologist</small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= PROFILE BANNER ================= -->
+
+        <section class="profile-banner">
+
+            <div class="profile-main">
+
+                <div class="large-avatar">
+                    AK
+                </div>
+
+                <div class="profile-name">
+
+                    <div class="name-line">
+
+                        <h2>
+                            Dr. Arun Kumar
+                        </h2>
+
+                        <span class="verified">
+                            ✓ Verified Doctor
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Endocrinologist
+                    </p>
+
+                    <span class="doctor-id">
+                        Doctor ID: DOC-1001
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="edit-profile-btn"
+                onclick="enableEditing()">
+
+                ✏️ Edit Profile
+
+            </button>
+
+        </section>
+
+
+        <!-- ================= PERSONAL + PROFESSIONAL ================= -->
+
+        <section class="information-grid">
+
+
+            <!-- PERSONAL INFORMATION -->
+
+            <div class="information-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <h2>
+                            👨‍⚕️ Doctor Information
+                        </h2>
+
+                        <p>
+                            Your basic account information
+                        </p>
+
+                    </div>
+
+                    <div class="heading-icon">
+                        👤
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            value="Dr. Arun Kumar"
+                            disabled>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            value="arunkumar@diabetescare.com"
+                            disabled>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="phone"
+                            value="+91 98765 43210"
+                            disabled>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Date of Birth
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dob"
+                            value="1985-06-15"
+                            disabled>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Gender
+                        </label>
+
+                        <select id="gender" disabled>
+
+                            <option selected>
+                                Male
+                            </option>
+
+                            <option>
+                                Female
+                            </option>
+
+                            <option>
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Medical Registration ID
+                        </label>
+
+                        <input
+                            type="text"
+                            id="registrationId"
+                            value="MED-IND-458921"
+                            disabled>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROFESSIONAL INFORMATION -->
+
+            <div class="information-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <h2>
+                            🩺 Professional Information
+                        </h2>
+
+                        <p>
+                            Your medical and professional details
+                        </p>
+
+                    </div>
+
+                    <div class="heading-icon medical">
+                        🩺
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Specialization
+                        </label>
+
+                        <select
+                            id="specialization"
+                            disabled>
+
+                            <option selected>
+                                Endocrinologist
+                            </option>
+
+                            <option>
+                                Diabetologist
+                            </option>
+
+                            <option>
+                                General Physician
+                            </option>
+
+                            <option>
+                                Cardiologist
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Experience
+                        </label>
+
+                        <input
+                            type="text"
+                            id="experience"
+                            value="10 Years"
+                            disabled>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label>
+                            🎓 Qualifications
+                        </label>
+
+                        <input
+                            type="text"
+                            id="qualification"
+                            value="MBBS, MD - General Medicine"
+                            disabled>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label>
+                            🏥 Hospital / Clinic
+                        </label>
+
+                        <input
+                            type="text"
+                            id="hospital"
+                            value="DiabetesCare Medical Center"
+                            disabled>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            💰 Consultation Fee
+                        </label>
+
+                        <div class="fee-input">
+
+                            <span>₹</span>
+
+                            <input
+                                type="number"
+                                id="fee"
+                                value="500"
+                                disabled>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Consultation Mode
+                        </label>
+
+                        <select
+                            id="consultationMode"
+                            disabled>
+
+                            <option selected>
+                                In-person & Online
+                            </option>
+
+                            <option>
+                                In-person Only
+                            </option>
+
+                            <option>
+                                Online Only
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= AVAILABILITY ================= -->
+
+        <section class="availability-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <h2>
+                        🕐 Availability
+                    </h2>
+
+                    <p>
+                        Set your consultation days and working hours.
+                    </p>
+
+                </div>
+
+                <div class="heading-icon">
+                    🕐
+                </div>
+
+            </div>
+
+
+            <div class="availability-grid">
+
+
+                <!-- MONDAY -->
+
+                <div class="availability-row">
+
+                    <div class="day-name">
+                        Monday
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked
+                            class="availability-toggle">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                    <input
+                        type="time"
+                        value="09:00"
+                        class="time-input"
+                        disabled>
+
+                    <span class="to">
+                        to
+                    </span>
+
+                    <input
+                        type="time"
+                        value="17:00"
+                        class="time-input"
+                        disabled>
+
+                </div>
+
+
+                <!-- TUESDAY -->
+
+                <div class="availability-row">
+
+                    <div class="day-name">
+                        Tuesday
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked
+                            class="availability-toggle">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                    <input
+                        type="time"
+                        value="09:00"
+                        class="time-input"
+                        disabled>
+
+                    <span class="to">
+                        to
+                    </span>
+
+                    <input
+                        type="time"
+                        value="17:00"
+                        class="time-input"
+                        disabled>
+
+                </div>
+
+
+                <!-- WEDNESDAY -->
+
+                <div class="availability-row">
+
+                    <div class="day-name">
+                        Wednesday
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked
+                            class="availability-toggle">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                    <input
+                        type="time"
+                        value="09:00"
+                        class="time-input"
+                        disabled>
+
+                    <span class="to">
+                        to
+                    </span>
+
+                    <input
+                        type="time"
+                        value="17:00"
+                        class="time-input"
+                        disabled>
+
+                </div>
+
+
+                <!-- THURSDAY -->
+
+                <div class="availability-row">
+
+                    <div class="day-name">
+                        Thursday
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked
+                            class="availability-toggle">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                    <input
+                        type="time"
+                        value="09:00"
+                        class="time-input"
+                        disabled>
+
+                    <span class="to">
+                        to
+                    </span>
+
+                    <input
+                        type="time"
+                        value="17:00"
+                        class="time-input"
+                        disabled>
+
+                </div>
+
+
+                <!-- FRIDAY -->
+
+                <div class="availability-row">
+
+                    <div class="day-name">
+                        Friday
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked
+                            class="availability-toggle">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                    <input
+                        type="time"
+                        value="09:00"
+                        class="time-input"
+                        disabled>
+
+                    <span class="to">
+                        to
+                    </span>
+
+                    <input
+                        type="time"
+                        value="17:00"
+                        class="time-input"
+                        disabled>
+
+                </div>
+
+
+                <!-- SATURDAY -->
+
+                <div class="availability-row">
+
+                    <div class="day-name">
+                        Saturday
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            checked
+                            class="availability-toggle">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                    <input
+                        type="time"
+                        value="09:00"
+                        class="time-input"
+                        disabled>
+
+                    <span class="to">
+                        to
+                    </span>
+
+                    <input
+                        type="time"
+                        value="13:00"
+                        class="time-input"
+                        disabled>
+
+                </div>
+
+
+                <!-- SUNDAY -->
+
+                <div class="availability-row">
+
+                    <div class="day-name">
+                        Sunday
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            class="availability-toggle">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                    <input
+                        type="time"
+                        value="09:00"
+                        class="time-input"
+                        disabled>
+
+                    <span class="to">
+                        to
+                    </span>
+
+                    <input
+                        type="time"
+                        value="13:00"
+                        class="time-input"
+                        disabled>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SECURITY ================= -->
+
+        <section class="security-card">
+
+
+            <div class="card-heading">
+
+                <div>
+
+                    <h2>
+                        🔐 Security
+                    </h2>
+
+                    <p>
+                        Manage your account password and security.
+                    </p>
+
+                </div>
+
+                <div class="heading-icon security-icon">
+                    🔐
+                </div>
+
+            </div>
+
+
+            <div class="password-section">
+
+
+                <div class="password-info">
+
+                    <h3>
+                        Change Password
+                    </h3>
+
+                    <p>
+                        Update your password regularly to keep
+                        your account secure.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="change-password-btn"
+                    onclick="openPasswordForm()">
+
+                    🔐 Change Password
+
+                </button>
+
+            </div>
+
+
+            <!-- PASSWORD FORM -->
+
+            <div
+                class="password-form"
+                id="passwordForm">
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Current Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="currentPassword"
+                            placeholder="Enter current password">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            New Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="newPassword"
+                            placeholder="Enter new password">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Confirm New Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm new password">
+
+                    </div>
+
+                </div>
+
+
+                <div class="password-actions">
+
+                    <button
+                        class="cancel-password"
+                        onclick="closePasswordForm()">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button
+                        class="update-password"
+                        onclick="changePassword()">
+
+                        Update Password
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SAVE BUTTONS ================= -->
+
+        <div
+            class="save-actions"
+            id="saveActions">
+
+
+            <button
+                class="cancel-btn"
+                onclick="cancelEditing()">
+
+                Cancel
+
+            </button>
+
+
+            <button
+                class="save-btn"
+                onclick="saveProfile()">
+
+                💾 Save Changes
+
+            </button>
+
+        </div>
+
+
+        <!-- ================= NOTICE ================= -->
+
+        <div class="prototype-note">
+
+            <strong>
+                Prototype Notice:
+            </strong>
+
+            Doctor profile information is currently sample frontend
+            data. In the final system, profile details, availability,
+            password changes and account information will be securely
+            connected to the Java backend and MySQL database.
+
+        </div>
+
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+
+        /* EDITABLE PROFILE FIELDS */
+
+        const editableFields = [
+
+            "fullName",
+            "email",
+            "phone",
+            "dob",
+            "gender",
+            "registrationId",
+            "specialization",
+            "experience",
+            "qualification",
+            "hospital",
+            "fee",
+            "consultationMode"
+
+        ];
+
+
+        /* TIME INPUTS */
+
+        const timeInputs =
+            document.querySelectorAll(".time-input");
+
+
+        /* ENABLE EDITING */
+
+        function enableEditing() {
+
+
+            editableFields.forEach(function(id) {
+
+                document
+                    .getElementById(id)
+                    .disabled = false;
+
+            });
+
+
+            timeInputs.forEach(function(input) {
+
+                input.disabled = false;
+
+            });
+
+
+            document
+                .querySelectorAll(".availability-toggle")
+                .forEach(function(toggle) {
+
+                    toggle.disabled = false;
+
+                });
+
+
+            document
+                .getElementById("saveActions")
+                .classList.add("show");
+
+
+            document
+                .querySelector(".edit-profile-btn")
+                .style.display = "none";
+
+
+            alert(
+                "Profile editing enabled."
+            );
+
+        }
+
+
+        /* CANCEL EDITING */
+
+        function cancelEditing() {
+
+
+            editableFields.forEach(function(id) {
+
+                document
+                    .getElementById(id)
+                    .disabled = true;
+
+            });
+
+
+            timeInputs.forEach(function(input) {
+
+                input.disabled = true;
+
+            });
+
+
+            document
+                .querySelectorAll(".availability-toggle")
+                .forEach(function(toggle) {
+
+                    toggle.disabled = true;
+
+                });
+
+
+            document
+                .getElementById("saveActions")
+                .classList.remove("show");
+
+
+            document
+                .querySelector(".edit-profile-btn")
+                .style.display = "block";
+
+
+            alert(
+                "Changes cancelled."
+            );
+
+        }
+
+
+        /* SAVE PROFILE */
+
+        function saveProfile() {
+
+
+            editableFields.forEach(function(id) {
+
+                document
+                    .getElementById(id)
+                    .disabled = true;
+
+            });
+
+
+            timeInputs.forEach(function(input) {
+
+                input.disabled = true;
+
+            });
+
+
+            document
+                .querySelectorAll(".availability-toggle")
+                .forEach(function(toggle) {
+
+                    toggle.disabled = true;
+
+                });
+
+
+            document
+                .getElementById("saveActions")
+                .classList.remove("show");
+
+
+            document
+                .querySelector(".edit-profile-btn")
+                .style.display = "block";
+
+
+            alert(
+                "Profile and availability updated successfully."
+            );
+
+        }
+
+
+        /* OPEN PASSWORD FORM */
+
+        function openPasswordForm() {
+
+            document
+                .getElementById("passwordForm")
+                .classList.add("show");
+
+        }
+
+
+        /* CLOSE PASSWORD FORM */
+
+        function closePasswordForm() {
+
+            document
+                .getElementById("passwordForm")
+                .classList.remove("show");
+
+
+            document
+                .getElementById("currentPassword")
+                .value = "";
+
+
+            document
+                .getElementById("newPassword")
+                .value = "";
+
+
+            document
+                .getElementById("confirmPassword")
+                .value = "";
+
+        }
+
+
+        /* CHANGE PASSWORD */
+
+        function changePassword() {
+
+
+            const current =
+                document
+                    .getElementById("currentPassword")
+                    .value;
+
+
+            const newPassword =
+                document
+                    .getElementById("newPassword")
+                    .value;
+
+
+            const confirmPassword =
+                document
+                    .getElementById("confirmPassword")
+                    .value;
+
+
+            if (!current ||
+                !newPassword ||
+                !confirmPassword) {
+
+                alert(
+                    "Please fill all password fields."
+                );
+
+                return;
+
+            }
+
+
+            if (newPassword.length < 6) {
+
+                alert(
+                    "New password must contain at least 6 characters."
+                );
+
+                return;
+
+            }
+
+
+            if (newPassword !== confirmPassword) {
+
+                alert(
+                    "New password and confirm password do not match."
+                );
+
+                return;
+
+            }
+
+
+            alert(
+                "Password updated successfully."
+            );
+
+
+            closePasswordForm();
+
+        }
+
+
+        /* LOGOUT */
+
+        function logout() {
+
+
+            const confirmLogout =
+                confirm(
+                    "Are you sure you want to logout?"
+                );
+
+
+            if (confirmLogout) {
+
+                window.location.href =
+                    "../login.html";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports & Analytics - DiabetesCare+</title>
+
+    <link rel="stylesheet" href="reports.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>🩺</span>
+            DiabetesCare+
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">🏠 Dashboard</a>
+
+            <a href="glucose.html">🩸 Blood Sugar</a>
+
+            <a href="medicines.html">💊 Medicines</a>
+
+            <a href="diet.html">🥗 Diet & Nutrition</a>
+
+            <a href="exercise.html">🏃 Exercise</a>
+
+            <a href="sleep.html">😴 Sleep & Water</a>
+
+            <a href="health-score.html">❤️ Health Score</a>
+
+            <a href="reports.html" class="active">
+                📊 Reports
+            </a>
+
+            <a href="doctor.html">👨‍⚕️ My Doctor</a>
+
+            <a href="settings.html">⚙️ Settings</a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="profile-mini">
+
+                <div class="profile-icon">
+                    PS
+                </div>
+
+                <div>
+                    <strong>Priya S</strong>
+                    <small>Patient</small>
+                </div>
+
+            </div>
+
+
+            <button class="logout-btn">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>
+                    Reports & Analytics
+                </h1>
+
+                <p>
+                    View your health trends and progress reports
+                </p>
+
+            </div>
+
+
+            <div class="header-right">
+
+                <span class="date">
+                    Saturday, September 19, 2026
+                </span>
+
+
+                <div class="notification">
+
+                    🔔
+
+                    <span class="notification-dot"></span>
+
+                </div>
+
+
+                <div class="user-profile">
+
+                    <div class="profile-icon">
+                        PS
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Priya S
+                        </strong>
+
+                        <small>
+                            Patient
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- REPORT CONTROLS -->
+
+        <section class="report-controls">
+
+            <div>
+
+                <h2>
+                    Health Reports
+                </h2>
+
+                <p>
+                    Select a period to view your health information
+                </p>
+
+            </div>
+
+
+            <div class="control-buttons">
+
+                <select id="reportPeriod">
+
+                    <option>
+                        Last 7 Days
+                    </option>
+
+                    <option>
+                        Last 30 Days
+                    </option>
+
+                    <option>
+                        Last 3 Months
+                    </option>
+
+                </select>
+
+
+                <button
+                    class="primary-btn"
+                    onclick="generateReport()">
+
+                    📄 Generate Report
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="summary-grid">
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon glucose">
+                    🩸
+                </div>
+
+                <div>
+
+                    <span>
+                        Average Glucose
+                    </span>
+
+                    <h2>
+                        126 mg/dL
+                    </h2>
+
+                    <small class="positive">
+                        ↓ 4% from last week
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon health">
+                    ❤️
+                </div>
+
+                <div>
+
+                    <span>
+                        Health Score
+                    </span>
+
+                    <h2>
+                        84 / 100
+                    </h2>
+
+                    <small class="positive">
+                        ↑ 6 points
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon medicine">
+                    💊
+                </div>
+
+                <div>
+
+                    <span>
+                        Medicine Adherence
+                    </span>
+
+                    <h2>
+                        92%
+                    </h2>
+
+                    <small>
+                        This week
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon exercise">
+                    🏃
+                </div>
+
+                <div>
+
+                    <span>
+                        Exercise
+                    </span>
+
+                    <h2>
+                        168 min
+                    </h2>
+
+                    <small>
+                        This week
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- BLOOD SUGAR REPORT -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Blood Sugar Trend
+                    </h2>
+
+                    <p>
+                        Your glucose readings during the last 7 days
+                    </p>
+
+                </div>
+
+                <span class="card-icon">
+                    🩸
+                </span>
+
+            </div>
+
+
+            <div class="glucose-chart">
+
+
+                <div class="chart-column">
+
+                    <span>
+                        118
+                    </span>
+
+                    <div
+                        class="chart-bar"
+                        style="height:58%;">
+                    </div>
+
+                    <small>
+                        Mon
+                    </small>
+
+                </div>
+
+
+
+                <div class="chart-column">
+
+                    <span>
+                        124
+                    </span>
+
+                    <div
+                        class="chart-bar"
+                        style="height:66%;">
+                    </div>
+
+                    <small>
+                        Tue
+                    </small>
+
+                </div>
+
+
+
+                <div class="chart-column">
+
+                    <span>
+                        130
+                    </span>
+
+                    <div
+                        class="chart-bar"
+                        style="height:72%;">
+                    </div>
+
+                    <small>
+                        Wed
+                    </small>
+
+                </div>
+
+
+
+                <div class="chart-column">
+
+                    <span>
+                        121
+                    </span>
+
+                    <div
+                        class="chart-bar"
+                        style="height:62%;">
+                    </div>
+
+                    <small>
+                        Thu
+                    </small>
+
+                </div>
+
+
+
+                <div class="chart-column">
+
+                    <span>
+                        127
+                    </span>
+
+                    <div
+                        class="chart-bar"
+                        style="height:69%;">
+                    </div>
+
+                    <small>
+                        Fri
+                    </small>
+
+                </div>
+
+
+
+                <div class="chart-column today">
+
+                    <span>
+                        126
+                    </span>
+
+                    <div
+                        class="chart-bar today-bar"
+                        style="height:67%;">
+                    </div>
+
+                    <small>
+                        Sat
+                    </small>
+
+                </div>
+
+
+
+                <div class="chart-column">
+
+                    <span>
+                        119
+                    </span>
+
+                    <div
+                        class="chart-bar"
+                        style="height:60%;">
+                    </div>
+
+                    <small>
+                        Sun
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-footer">
+
+                <span>
+                    Average: <strong>123.5 mg/dL</strong>
+                </span>
+
+                <span>
+                    Total readings: <strong>14</strong>
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- TWO COLUMN -->
+
+        <section class="two-column">
+
+
+            <!-- HEALTH SCORE -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Health Score
+                        </h2>
+
+                        <p>
+                            Weekly progress
+                        </p>
+
+                    </div>
+
+                    <span class="card-icon">
+                        ❤️
+                    </span>
+
+                </div>
+
+
+                <div class="score-report">
+
+                    <div class="mini-score-circle">
+
+                        <strong>
+                            84
+                        </strong>
+
+                        <span>
+                            /100
+                        </span>
+
+                    </div>
+
+
+                    <div class="score-details">
+
+                        <h3>
+                            Good Progress
+                        </h3>
+
+                        <p>
+                            Your health score improved by
+                            6 points this week.
+                        </p>
+
+                        <div class="mini-progress">
+
+                            <div
+                                class="mini-progress-fill">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MEDICATION -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            Medication
+                        </h2>
+
+                        <p>
+                            Weekly adherence
+                        </p>
+
+                    </div>
+
+                    <span class="card-icon">
+                        💊
+                    </span>
+
+                </div>
+
+
+                <div class="adherence">
+
+                    <div class="adherence-number">
+                        92%
+                    </div>
+
+                    <div class="adherence-info">
+
+                        <h3>
+                            Good Adherence
+                        </h3>
+
+                        <p>
+                            23 of 25 scheduled doses recorded.
+                        </p>
+
+                        <div class="adherence-bar">
+
+                            <div class="adherence-fill">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ACTIVITY SUMMARY -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Activity Summary
+                    </h2>
+
+                    <p>
+                        Your physical activity this week
+                    </p>
+
+                </div>
+
+                <span class="card-icon">
+                    🏃
+                </span>
+
+            </div>
+
+
+            <div class="activity-grid">
+
+
+                <div class="activity-item">
+
+                    <div class="activity-icon">
+                        ⏱️
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Exercise Time
+                        </span>
+
+                        <strong>
+                            168 min
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="activity-item">
+
+                    <div class="activity-icon">
+                        👣
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Average Steps
+                        </span>
+
+                        <strong>
+                            7,850
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="activity-item">
+
+                    <div class="activity-icon">
+                        🔥
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Calories Burned
+                        </span>
+
+                        <strong>
+                            1,240 kcal
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="activity-item">
+
+                    <div class="activity-icon">
+                        🎯
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Goal Achievement
+                        </span>
+
+                        <strong>
+                            84%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- REPORT HISTORY -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Report History
+                    </h2>
+
+                    <p>
+                        Previously generated reports
+                    </p>
+
+                </div>
+
+                <span class="card-icon">
+                    📁
+                </span>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Report
+                            </th>
+
+                            <th>
+                                Period
+                            </th>
+
+                            <th>
+                                Generated On
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td>
+                                Weekly Health Report
+                            </td>
+
+                            <td>
+                                Sep 12 - Sep 18
+                            </td>
+
+                            <td>
+                                Sep 19, 2026
+                            </td>
+
+                            <td>
+                                <span class="report-type">
+                                    Weekly
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="view-btn"
+                                    onclick="viewReport()">
+
+                                    View
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+                                Monthly Health Report
+                            </td>
+
+                            <td>
+                                Aug 19 - Sep 18
+                            </td>
+
+                            <td>
+                                Sep 18, 2026
+                            </td>
+
+                            <td>
+                                <span class="report-type">
+                                    Monthly
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="view-btn"
+                                    onclick="viewReport()">
+
+                                    View
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr>
+
+                            <td>
+                                Weekly Health Report
+                            </td>
+
+                            <td>
+                                Sep 05 - Sep 11
+                            </td>
+
+                            <td>
+                                Sep 12, 2026
+                            </td>
+
+                            <td>
+                                <span class="report-type">
+                                    Weekly
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="view-btn"
+                                    onclick="viewReport()">
+
+                                    View
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- HEALTH NOTE -->
+
+        <section class="health-note">
+
+            <div class="note-icon">
+                💡
+            </div>
+
+            <div>
+
+                <h3>
+                    Understanding Your Reports
+                </h3>
+
+                <p>
+                    Reports help you review your recorded health
+                    information and identify patterns over time.
+                    Share relevant records with your healthcare
+                    professional when needed.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <p class="sample-note">
+            DiabetesCare+ Prototype • Sample data for demonstration
+        </p>
+
+
+    </main>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function generateReport() {
+
+            const period =
+                document.getElementById("reportPeriod").value;
+
+            alert(
+                "Report generated successfully!\n\n" +
+                "Selected period: " + period
+            );
+
+        }
+
+
+        function viewReport() {
+
+            alert(
+                "Report viewer will be connected to the backend later."
+            );
+
+        }
+
+
+        document
+            .querySelector(".logout-btn")
+            .addEventListener("click", function () {
+
+                alert(
+                    "Logout functionality will be connected to the backend later."
+                );
+
+            });
+
+    </script>
+
+
+</body>
+</html>

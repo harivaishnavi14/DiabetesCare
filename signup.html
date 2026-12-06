@@ -1,0 +1,211 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | DiabetesCare+</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+
+<body>
+
+    <div class="signup-page">
+
+        <div class="signup-left">
+
+            <div class="signup-logo">
+                <div class="logo-icon">+</div>
+                <div class="logo-name">DiabetesCare<span>+</span></div>
+            </div>
+
+            <div class="signup-container">
+
+                <h1>Create an Account</h1>
+                <p class="subtitle">Join us to manage your health better</p>
+
+                <form id="signupForm">
+
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname"
+                           placeholder="Enter your full name" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email"
+                           placeholder="Enter your email" required>
+
+                    <label for="password">Password</label>
+                    <div class="password-box">
+                        <input type="password" id="password"
+                               placeholder="Create a password" required>
+                        <button type="button" class="eye-button"
+                                onclick="togglePassword('password', this)">👁</button>
+                    </div>
+
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="password-box">
+                        <input type="password" id="confirmPassword"
+                               placeholder="Confirm your password" required>
+                        <button type="button" class="eye-button"
+                                onclick="togglePassword('confirmPassword', this)">👁</button>
+                    </div>
+
+                    <label class="register-label">Register As</label>
+
+                    <div class="roles">
+
+                        <label class="role-option">
+                            <input type="radio" name="role" value="patient" checked>
+                            <span>👤 Patient</span>
+                        </label>
+
+                        <label class="role-option">
+                            <input type="radio" name="role" value="doctor">
+                            <span>👨‍⚕️ Doctor</span>
+                        </label>
+
+                        <label class="role-option">
+                            <input type="radio" name="role" value="admin">
+                            <span>🛡️ Admin</span>
+                        </label>
+
+                    </div>
+
+                    <button type="submit" class="signup-button" id="signupButton">
+                        Sign Up
+                    </button>
+
+                </form>
+
+                <p class="login-text">
+                    Already have an account?
+                    <a href="login.html">Login</a>
+                </p>
+
+                <a href="index.html" class="back-home">← Back to Home</a>
+
+            </div>
+        </div>
+
+        <div class="signup-right">
+
+            <div class="people-circle">
+                <div class="doctor doctor-one">👩‍⚕️</div>
+                <div class="doctor doctor-two">👨‍⚕️</div>
+                <div class="doctor doctor-three">👩‍⚕️</div>
+            </div>
+
+            <h2>
+                Together for
+                <br>
+                <span>a Healthier Tomorrow</span>
+            </h2>
+
+            <p>Better monitoring • Better care</p>
+
+        </div>
+
+    </div>
+
+    <script>
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+
+            if (input.type === "password") {
+                input.type = "text";
+                button.textContent = "🙈";
+            } else {
+                input.type = "password";
+                button.textContent = "👁";
+            }
+        }
+
+        document.getElementById("signupForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById("fullname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const selectedRole = document.querySelector('input[name="role"]:checked');
+            const signupButton = document.getElementById("signupButton");
+
+            if (!fullName || !email) {
+                alert("Please enter your full name and email.");
+                return;
+            }
+
+            if (password.length < 6) {
+                alert("Password must contain at least 6 characters.");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match.");
+                return;
+            }
+
+            if (!selectedRole) {
+                alert("Please select a role.");
+                return;
+            }
+
+            const role = selectedRole.value.toLowerCase();
+
+            signupButton.disabled = true;
+            signupButton.textContent = "Registering...";
+
+            try {
+                const response = await fetch("http://localhost:8080/api/auth/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        fullName: fullName,
+                        email: email,
+                        password: password,
+                        role: role
+                    })
+                });
+
+                const responseText = await response.text();
+                let result = responseText;
+
+                try {
+                    result = responseText ? JSON.parse(responseText) : {};
+                } catch (error) {
+                    // Keep the response as text if it is not JSON.
+                }
+
+                if (!response.ok) {
+                    const errorMessage = typeof result === "string"
+                        ? result
+                        : (result.message || result.error || JSON.stringify(result));
+
+                    alert("Registration failed (" + response.status + "): " + errorMessage);
+                    return;
+                }
+
+                alert("Registration successful!");
+                window.location.href = "login.html";
+
+            } catch (error) {
+                console.error("Signup error:", error);
+
+                alert(
+                    "Cannot connect to the backend. " +
+                    "Check that Spring Boot is running on port 8080."
+                );
+
+            } finally {
+                signupButton.disabled = false;
+                signupButton.textContent = "Sign Up";
+            }
+        });
+    </script>
+
+</body>
+</html>
+```

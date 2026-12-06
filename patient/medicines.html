@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medicines | DiabetesCare+</title>
+
+    <link rel="stylesheet" href="medicines.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">+</div>
+
+            <div class="logo-text">
+                DiabetesCare<span>+</span>
+            </div>
+        </div>
+
+
+        <div class="patient-profile">
+
+            <div class="profile-photo">
+                P
+            </div>
+
+            <div>
+                <h4>Priya S</h4>
+                <p>Patient</p>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="glucose.html" class="nav-item">
+                <span>◉</span>
+                Blood Sugar
+            </a>
+
+            <a href="medicines.html" class="nav-item active">
+                <span>💊</span>
+                Medicines
+            </a>
+
+            <a href="diet.html" class="nav-item">
+                <span>🥗</span>
+                Diet & Nutrition
+            </a>
+
+            <a href="exercise.html" class="nav-item">
+                <span>🏃</span>
+                Exercise
+            </a>
+
+            <a href="sleep.html" class="nav-item">
+                <span>◷</span>
+                Sleep & Water
+            </a>
+
+            <a href="health-score.html" class="nav-item">
+                <span>♥</span>
+                Health Score
+            </a>
+
+            <a href="reports.html" class="nav-item">
+                <span>▤</span>
+                Reports
+            </a>
+
+            <a href="doctor.html" class="nav-item">
+                <span>🩺</span>
+                My Doctor
+            </a>
+
+            <a href="settings.html" class="nav-item">
+                <span>⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <a href="../index.html" class="logout">
+            <span>↪</span>
+            Logout
+        </a>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="page-header">
+
+            <div>
+
+                <p class="date">
+                    Saturday, September 19, 2026
+                </p>
+
+                <h1>
+                    Medicines
+                </h1>
+
+                <p>
+                    Manage your medicines and daily doses.
+                </p>
+
+            </div>
+
+
+            <div class="header-profile">
+
+                <div class="small-avatar">
+                    P
+                </div>
+
+                <div>
+                    <strong>Priya S</strong>
+                    <small>Patient</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= SUMMARY CARDS ================= -->
+
+        <section class="summary-cards">
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon blue">
+                    💊
+                </div>
+
+                <div>
+
+                    <span>Active Medicines</span>
+
+                    <h2>
+                        2
+                    </h2>
+
+                    <p>
+                        Currently taking
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon green">
+                    ✓
+                </div>
+
+                <div>
+
+                    <span>Today's Doses</span>
+
+                    <h2>
+                        2/2
+                    </h2>
+
+                    <p class="green-text">
+                        All completed
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon orange">
+                    ⏰
+                </div>
+
+                <div>
+
+                    <span>Next Dose</span>
+
+                    <h2>
+                        8:00 PM
+                    </h2>
+
+                    <p>
+                        Today
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon purple">
+                    ✓
+                </div>
+
+                <div>
+
+                    <span>This Week</span>
+
+                    <h2>
+                        13/14
+                    </h2>
+
+                    <p>
+                        Doses completed
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MAIN GRID ================= -->
+
+        <section class="medicine-grid">
+
+
+            <!-- ADD MEDICINE -->
+
+            <div class="card add-medicine">
+
+                <div class="card-title">
+
+                    <div>
+
+                        <h2>
+                            Add Medicine
+                        </h2>
+
+                        <p>
+                            Add a medicine to your daily schedule.
+                        </p>
+
+                    </div>
+
+                    <span class="medicine-title-icon">
+                        💊
+                    </span>
+
+                </div>
+
+
+                <form id="medicineForm">
+
+
+                    <div class="form-group">
+
+                        <label for="medicineName">
+                            Medicine Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="medicineName"
+                            placeholder="e.g. Metformin"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="dosage">
+                                Dosage
+                            </label>
+
+                            <input
+                                type="text"
+                                id="dosage"
+                                placeholder="e.g. 500 mg"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="time">
+                                Time
+                            </label>
+
+                            <input
+                                type="time"
+                                id="time"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="frequency">
+                            Frequency
+                        </label>
+
+                        <select id="frequency" required>
+
+                            <option value="">
+                                Select frequency
+                            </option>
+
+                            <option>
+                                Once a day
+                            </option>
+
+                            <option>
+                                Twice a day
+                            </option>
+
+                            <option>
+                                Three times a day
+                            </option>
+
+                            <option>
+                                As prescribed
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="instructions">
+                            Instructions
+                            <span>(Optional)</span>
+                        </label>
+
+                        <textarea
+                            id="instructions"
+                            placeholder="e.g. Take after breakfast"
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="save-button"
+                    >
+                        + Add Medicine
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- TODAY'S MEDICINES -->
+
+            <div class="card today-medicines">
+
+                <div class="card-title">
+
+                    <div>
+
+                        <h2>
+                            Today's Medicines
+                        </h2>
+
+                        <p>
+                            Saturday, September 19
+                        </p>
+
+                    </div>
+
+                    <span class="completed-badge">
+                        2/2 Done
+                    </span>
+
+                </div>
+
+
+                <!-- MEDICINE 1 -->
+
+                <div class="medicine-item completed-item">
+
+                    <div class="medicine-check">
+                        ✓
+                    </div>
+
+                    <div class="medicine-details">
+
+                        <strong>
+                            Metformin
+                        </strong>
+
+                        <span>
+                            500 mg • 8:00 AM
+                        </span>
+
+                    </div>
+
+                    <span class="taken">
+                        Taken
+                    </span>
+
+                </div>
+
+
+                <!-- MEDICINE 2 -->
+
+                <div class="medicine-item completed-item">
+
+                    <div class="medicine-check">
+                        ✓
+                    </div>
+
+                    <div class="medicine-details">
+
+                        <strong>
+                            Glimepiride
+                        </strong>
+
+                        <span>
+                            1 mg • 8:00 PM
+                        </span>
+
+                    </div>
+
+                    <span class="taken">
+                        Taken
+                    </span>
+
+                </div>
+
+
+                <div class="adherence">
+
+                    <div class="adherence-header">
+
+                        <span>
+                            Weekly adherence
+                        </span>
+
+                        <strong>
+                            93%
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div class="progress"></div>
+
+                    </div>
+
+                    <p>
+                        13 of 14 scheduled doses completed
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ACTIVE MEDICINES ================= -->
+
+        <section class="card active-medicines">
+
+            <div class="card-title">
+
+                <div>
+
+                    <h2>
+                        Active Medicines
+                    </h2>
+
+                    <p>
+                        Your current medication schedule
+                    </p>
+
+                </div>
+
+                <span class="active-count">
+                    2 Active
+                </span>
+
+            </div>
+
+
+            <div class="medicine-table" id="medicineTable">
+
+                <div class="table-header">
+
+                    <span>Medicine</span>
+
+                    <span>Dosage</span>
+
+                    <span>Schedule</span>
+
+                    <span>Instructions</span>
+
+                    <span>Status</span>
+
+                </div>
+
+
+                <!-- MEDICINE ROW -->
+
+                <div class="table-row">
+
+                    <div class="medicine-name">
+
+                        <div class="medicine-avatar">
+                            💊
+                        </div>
+
+                        <strong>
+                            Metformin
+                        </strong>
+
+                    </div>
+
+                    <span>
+                        500 mg
+                    </span>
+
+                    <span>
+                        Once daily
+                        <small>8:00 AM</small>
+                    </span>
+
+                    <span>
+                        After breakfast
+                    </span>
+
+                    <span class="active-status">
+                        Active
+                    </span>
+
+                </div>
+
+
+                <!-- MEDICINE ROW -->
+
+                <div class="table-row">
+
+                    <div class="medicine-name">
+
+                        <div class="medicine-avatar">
+                            💊
+                        </div>
+
+                        <strong>
+                            Glimepiride
+                        </strong>
+
+                    </div>
+
+                    <span>
+                        1 mg
+                    </span>
+
+                    <span>
+                        Once daily
+                        <small>8:00 PM</small>
+                    </span>
+
+                    <span>
+                        After dinner
+                    </span>
+
+                    <span class="active-status">
+                        Active
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= INFORMATION ================= -->
+
+        <section class="medicine-note">
+
+            <div class="note-icon">
+                💡
+            </div>
+
+            <div>
+
+                <h3>
+                    Medicine Reminder
+                </h3>
+
+                <p>
+                    Take medicines exactly as prescribed by your
+                    doctor. Do not change the dosage or stop a
+                    medicine without consulting your healthcare
+                    professional.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+    const medicineForm =
+        document.getElementById("medicineForm");
+
+
+    // ================= ADD MEDICINE =================
+
+    medicineForm.addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+
+            const userId =
+                localStorage.getItem("userId");
+
+
+            if (!userId) {
+
+                alert("Please login first.");
+
+                window.location.href =
+                    "../login.html";
+
+                return;
+            }
+
+
+            const name =
+                document.getElementById(
+                    "medicineName"
+                ).value.trim();
+
+
+            const dosage =
+                document.getElementById(
+                    "dosage"
+                ).value.trim();
+
+
+            const time =
+                document.getElementById(
+                    "time"
+                ).value;
+
+
+            const frequency =
+                document.getElementById(
+                    "frequency"
+                ).value;
+
+
+            const instructions =
+                document.getElementById(
+                    "instructions"
+                ).value.trim();
+
+
+            if (
+                name === "" ||
+                dosage === "" ||
+                time === "" ||
+                frequency === ""
+            ) {
+
+                alert(
+                    "Please fill all required fields."
+                );
+
+                return;
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "http://localhost:8080/api/medicines",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                userId:
+                                    Number(userId),
+
+                                medicineName:
+                                    name,
+
+                                dosage:
+                                    dosage,
+
+                                time:
+                                    time,
+
+                                frequency:
+                                    frequency,
+
+                                instructions:
+                                    instructions
+                            })
+                        }
+                    );
+
+
+                if (response.ok) {
+
+                    alert(
+                        "Medicine added successfully! 🎉"
+                    );
+
+                    medicineForm.reset();
+
+                    loadMedicines();
+
+                } else {
+
+                    const error =
+                        await response.text();
+
+                    alert(
+                        "Failed to add medicine: "
+                        + error
+                    );
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Medicine Error:",
+                    error
+                );
+
+                alert(
+                    "Cannot connect to the server."
+                );
+            }
+
+        }
+    );
+
+
+    // ================= LOAD MEDICINES =================
+
+    async function loadMedicines() {
+
+        const userId =
+            localStorage.getItem("userId");
+
+
+        if (!userId) {
+            return;
+        }
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "http://localhost:8080/api/medicines/patient/"
+                    + userId
+                );
+
+
+            if (!response.ok) {
+
+                console.error(
+                    "Failed to load medicines."
+                );
+
+                return;
+            }
+
+
+            const medicines =
+                await response.json();
+
+
+            displayMedicines(medicines);
+
+
+        } catch (error) {
+
+            console.error(
+                "Load Medicines Error:",
+                error
+            );
+        }
+    }
+
+
+    // ================= DISPLAY MEDICINES =================
+
+    function displayMedicines(medicines) {
+
+        const medicineTable =
+            document.getElementById(
+                "medicineTable"
+            );
+
+
+        medicineTable.innerHTML = `
+
+            <div class="table-header">
+
+                <span>Medicine</span>
+                <span>Dosage</span>
+                <span>Schedule</span>
+                <span>Instructions</span>
+                <span>Status</span>
+
+            </div>
+
+        `;
+
+
+        if (medicines.length === 0) {
+
+            medicineTable.innerHTML += `
+
+                <div class="table-row">
+
+                    <span>
+                        No medicines added yet.
+                    </span>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+
+        medicines.forEach(function(medicine) {
+
+            medicineTable.innerHTML += `
+
+                <div class="table-row">
+
+                    <div class="medicine-name">
+
+                        <div class="medicine-avatar">
+                            💊
+                        </div>
+
+                        <strong>
+                            ${medicine.medicineName}
+                        </strong>
+
+                    </div>
+
+
+                    <span>
+                        ${medicine.dosage}
+                    </span>
+
+
+                    <span>
+
+                        ${getFrequencyText(
+                            medicine.frequency
+                        )}
+
+                        <small>
+                            ${formatTime(
+                                medicine.time
+                            )}
+                        </small>
+
+                    </span>
+
+
+                    <span>
+                        ${medicine.instructions || "—"}
+                    </span>
+
+
+                    <span class="active-status">
+                        Active
+                    </span>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+
+    // ================= FORMAT FREQUENCY =================
+
+    function getFrequencyText(frequency) {
+
+        if (frequency === "Once a day") {
+            return "Once daily";
+        }
+
+        if (frequency === "Twice a day") {
+            return "Twice daily";
+        }
+
+        if (frequency === "Three times a day") {
+            return "Three times daily";
+        }
+
+        return frequency;
+    }
+
+
+    // ================= FORMAT TIME =================
+
+    function formatTime(time) {
+
+        if (!time) {
+            return "";
+        }
+
+
+        const parts =
+            time.split(":");
+
+
+        let hour =
+            parseInt(parts[0]);
+
+
+        const minute =
+            parts[1];
+
+
+        const period =
+            hour >= 12 ? "PM" : "AM";
+
+
+        if (hour === 0) {
+            hour = 12;
+        }
+        else if (hour > 12) {
+            hour -= 12;
+        }
+
+
+        return hour + ":" + minute + " " + period;
+    }
+
+
+    // ================= LOAD WHEN PAGE OPENS =================
+
+    loadMedicines();
+
+</script>
+</body>
+
+</html>

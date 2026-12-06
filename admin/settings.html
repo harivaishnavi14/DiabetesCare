@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Settings - DiabetesCare+</title>
+
+    <link rel="stylesheet" href="settings.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <!-- LOGO -->
+        <div class="logo">
+
+            <div class="logo-box">+</div>
+
+            <span>
+                DiabetesCare<span class="plus">+</span>
+            </span>
+
+        </div>
+
+
+        <!-- ADMIN PROFILE -->
+
+        <div class="admin-profile">
+
+            <div class="admin-avatar">
+                AD
+            </div>
+
+            <div>
+                <h3>Admin</h3>
+                <p>System Administrator</p>
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item">
+                <span>📊</span>
+                <p>Dashboard</p>
+            </a>
+
+            <a href="users.html" class="menu-item">
+                <span>👥</span>
+                <p>Users</p>
+            </a>
+
+            <a href="doctors.html" class="menu-item">
+                <span>👨‍⚕️</span>
+                <p>Doctors</p>
+            </a>
+
+            <a href="patients.html" class="menu-item">
+                <span>🧑‍🤝‍🧑</span>
+                <p>Patients</p>
+            </a>
+
+            <a href="appointments.html" class="menu-item">
+                <span>📅</span>
+                <p>Appointments</p>
+            </a>
+
+            <a href="reports.html" class="menu-item">
+                <span>📈</span>
+                <p>Reports</p>
+            </a>
+
+            <a href="settings.html" class="menu-item active">
+                <span>⚙️</span>
+                <p>Settings</p>
+            </a>
+
+        </nav>
+
+
+        <!-- LOGOUT -->
+
+        <div class="sidebar-bottom">
+
+            <a href="../login.html" class="logout">
+                <span>🚪</span>
+                <p>Logout</p>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="page-header">
+
+            <div>
+
+                <h1>Settings</h1>
+
+                <p>
+                    Manage your account and system preferences
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= ADMIN PROFILE ================= -->
+
+        <section class="settings-card">
+
+            <div class="section-header">
+
+                <div class="section-icon">
+                    👤
+                </div>
+
+                <div>
+
+                    <h2>Admin Profile</h2>
+
+                    <p>
+                        Manage administrator account information
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-section">
+
+                <div class="large-avatar">
+                    AD
+                </div>
+
+
+                <div class="profile-fields">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Full Name</label>
+
+                            <input
+                                type="text"
+                                id="adminName"
+                                value="Admin"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Username</label>
+
+                            <input
+                                type="text"
+                                id="username"
+                                value="systemadmin"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Email Address</label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                value="admin@diabetescare.com"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Phone Number</label>
+
+                            <input
+                                type="text"
+                                id="phone"
+                                value="+91 98765 43210"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-actions">
+
+                <button
+                    class="primary-btn"
+                    onclick="saveProfile()"
+                >
+                    Save Profile
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= SECURITY ================= -->
+
+        <section class="settings-card">
+
+            <div class="section-header">
+
+                <div class="section-icon">
+                    🔐
+                </div>
+
+                <div>
+
+                    <h2>Security Settings</h2>
+
+                    <p>
+                        Update your password and security preferences
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Current Password</label>
+
+                    <input
+                        type="password"
+                        id="currentPassword"
+                        placeholder="Enter current password"
+                    >
+
+                </div>
+
+
+                <div></div>
+
+
+                <div class="form-group">
+
+                    <label>New Password</label>
+
+                    <input
+                        type="password"
+                        id="newPassword"
+                        placeholder="Enter new password"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Confirm New Password</label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm new password"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="password-info">
+
+                <strong>Password requirements</strong>
+
+                <ul>
+
+                    <li>At least 8 characters</li>
+
+                    <li>Include uppercase and lowercase letters</li>
+
+                    <li>Include at least one number</li>
+
+                    <li>Include at least one special character</li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="card-actions">
+
+                <button
+                    class="primary-btn"
+                    onclick="changePassword()"
+                >
+                    Change Password
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= NOTIFICATIONS ================= -->
+
+        <section class="settings-card">
+
+            <div class="section-header">
+
+                <div class="section-icon">
+                    🔔
+                </div>
+
+                <div>
+
+                    <h2>Notification Settings</h2>
+
+                    <p>
+                        Control system notifications and alerts
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="setting-list">
+
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <h3>Email Notifications</h3>
+
+                        <p>
+                            Receive important system updates by email
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            id="emailNotifications"
+                            checked
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <h3>New User Alerts</h3>
+
+                        <p>
+                            Get notified when a new user registers
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            id="userAlerts"
+                            checked
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <h3>Doctor Approval Alerts</h3>
+
+                        <p>
+                            Receive alerts for pending doctor approvals
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            id="doctorAlerts"
+                            checked
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <h3>Appointment Alerts</h3>
+
+                        <p>
+                            Receive notifications about appointment changes
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            id="appointmentAlerts"
+                            checked
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div>
+
+                        <h3>System Alerts</h3>
+
+                        <p>
+                            Receive important system and security alerts
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input
+                            type="checkbox"
+                            id="systemAlerts"
+                            checked
+                        >
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-actions">
+
+                <button
+                    class="primary-btn"
+                    onclick="saveNotifications()"
+                >
+                    Save Notification Settings
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= GENERAL SETTINGS ================= -->
+
+        <section class="settings-card">
+
+            <div class="section-header">
+
+                <div class="section-icon">
+                    ⚙️
+                </div>
+
+                <div>
+
+                    <h2>General Settings</h2>
+
+                    <p>
+                        Configure general system preferences
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>System Name</label>
+
+                    <input
+                        type="text"
+                        value="DiabetesCare+"
+                        id="systemName"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Support Email</label>
+
+                    <input
+                        type="email"
+                        value="support@diabetescare.com"
+                        id="supportEmail"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Default Language</label>
+
+                    <select id="language">
+
+                        <option selected>
+                            English
+                        </option>
+
+                        <option>
+                            Telugu
+                        </option>
+
+                        <option>
+                            Hindi
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Time Zone</label>
+
+                    <select id="timezone">
+
+                        <option selected>
+                            India Standard Time (IST)
+                        </option>
+
+                        <option>
+                            UTC
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-actions">
+
+                <button
+                    class="primary-btn"
+                    onclick="saveGeneralSettings()"
+                >
+                    Save General Settings
+                </button>
+
+                <button
+                    class="secondary-btn"
+                    onclick="resetSettings()"
+                >
+                    Reset
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= SYSTEM INFORMATION ================= -->
+
+        <section class="settings-card">
+
+            <div class="section-header">
+
+                <div class="section-icon">
+                    🖥️
+                </div>
+
+                <div>
+
+                    <h2>System Information</h2>
+
+                    <p>
+                        Information about the DiabetesCare+ platform
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="system-grid">
+
+                <div class="system-item">
+
+                    <span>Application Name</span>
+
+                    <strong>DiabetesCare+</strong>
+
+                </div>
+
+
+                <div class="system-item">
+
+                    <span>Version</span>
+
+                    <strong>1.0.0</strong>
+
+                </div>
+
+
+                <div class="system-item">
+
+                    <span>Environment</span>
+
+                    <strong class="environment">
+                        Development
+                    </strong>
+
+                </div>
+
+
+                <div class="system-item">
+
+                    <span>Database</span>
+
+                    <strong class="database-status">
+                        Not Connected
+                    </strong>
+
+                </div>
+
+
+                <div class="system-item">
+
+                    <span>Last Backup</span>
+
+                    <strong>
+                        Not Available
+                    </strong>
+
+                </div>
+
+
+                <div class="system-item">
+
+                    <span>System Status</span>
+
+                    <strong class="online">
+                        ● Operational
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= DANGER ZONE ================= -->
+
+        <section class="settings-card danger-card">
+
+            <div class="section-header">
+
+                <div class="section-icon danger-icon">
+                    ⚠️
+                </div>
+
+                <div>
+
+                    <h2>Danger Zone</h2>
+
+                    <p>
+                        Sensitive administrative actions
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="danger-row">
+
+                <div>
+
+                    <h3>Reset System Settings</h3>
+
+                    <p>
+                        Restore system settings to their default values.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="danger-btn"
+                    onclick="resetSystem()"
+                >
+                    Reset Settings
+                </button>
+
+            </div>
+
+
+            <div class="danger-row">
+
+                <div>
+
+                    <h3>Admin Logout</h3>
+
+                    <p>
+                        Sign out from the administrator account.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="danger-btn"
+                    onclick="logoutAdmin()"
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= PROTOTYPE NOTICE ================= -->
+
+        <div class="prototype-notice">
+
+            <div class="notice-icon">
+                💡
+            </div>
+
+            <div>
+
+                <h3>Prototype Mode</h3>
+
+                <p>
+                    These settings are currently handled on the frontend.
+                    After backend integration, profile updates, password
+                    changes, notification preferences and system settings
+                    will be securely stored in the database.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function saveProfile() {
+
+    alert(
+        "Profile Saved!\n\n" +
+        "Your admin profile information has been updated in prototype mode."
+    );
+
+}
+
+
+function changePassword() {
+
+    const currentPassword =
+        document.getElementById("currentPassword").value;
+
+    const newPassword =
+        document.getElementById("newPassword").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+
+    if (currentPassword === "" ||
+        newPassword === "" ||
+        confirmPassword === "") {
+
+        alert("Please fill all password fields.");
+
+        return;
+    }
+
+
+    if (newPassword !== confirmPassword) {
+
+        alert("New password and confirm password do not match.");
+
+        return;
+    }
+
+
+    if (newPassword.length < 8) {
+
+        alert("Password must contain at least 8 characters.");
+
+        return;
+    }
+
+
+    alert(
+        "Password Changed Successfully!\n\n" +
+        "In the final system, the password will be securely stored in the database."
+    );
+
+
+    document.getElementById("currentPassword").value = "";
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
+
+}
+
+
+function saveNotifications() {
+
+    alert(
+        "Notification Settings Saved!\n\n" +
+        "Your notification preferences have been saved in prototype mode."
+    );
+
+}
+
+
+function saveGeneralSettings() {
+
+    alert(
+        "General Settings Saved!\n\n" +
+        "System preferences have been updated in prototype mode."
+    );
+
+}
+
+
+function resetSettings() {
+
+    const confirmation =
+        confirm(
+            "Are you sure you want to reset the general settings?"
+        );
+
+
+    if (confirmation) {
+
+        document.getElementById("systemName").value =
+            "DiabetesCare+";
+
+        document.getElementById("supportEmail").value =
+            "support@diabetescare.com";
+
+        document.getElementById("language").value =
+            "English";
+
+        document.getElementById("timezone").value =
+            "India Standard Time (IST)";
+
+        alert("General settings have been reset.");
+
+    }
+
+}
+
+
+function resetSystem() {
+
+    const confirmation =
+        confirm(
+            "WARNING!\n\n" +
+            "Are you sure you want to reset system settings?"
+        );
+
+
+    if (confirmation) {
+
+        alert(
+            "System reset requested.\n\n" +
+            "This functionality will be connected to the backend later."
+        );
+
+    }
+
+}
+
+
+function logoutAdmin() {
+
+    const confirmation =
+        confirm(
+            "Are you sure you want to logout?"
+        );
+
+
+    if (confirmation) {
+
+        window.location.href = "../login.html";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
